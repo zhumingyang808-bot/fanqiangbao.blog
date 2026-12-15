@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="隐私政策｜翻墙宝" description="翻墙宝（fanqiangbao.blog）的本地计算原则与访客隐私保护说明。" canonicalPath="/privacy/">
+  <section class="section-pad">
+    <div class="container-narrow legal-doc">
+      <span class="section-kicker">Privacy Policy</span>
+      <h1>隐私政策</h1>
+      <p>翻墙宝（https://fanqiangbao.blog）为静态内容与本地交互网站，不要求用户注册账号，也不收集、存储或上传任何个人身份信息、支付凭据或订阅链接。</p>
+      <h2>本地工具与搜索</h2>
+      <ul>
+        <li>工具箱内的费用计算器、流量估算器、倍率换算与带宽计算均在您的浏览器本地运行，输入数值不会发送至任何服务器。</li>
+        <li>站内搜索基于静态生成的本地索引运行，不追踪个人搜索历史。</li>
+        <li>当您点击外链前往第三方品牌官网或 GitHub 仓库时，将适用目标网站的隐私条款。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc { background: var(--color-white); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .legal-doc h1 { font-family: var(--font-serif); color: var(--color-jade); margin: 0.4rem 0 1rem; }
+  .legal-doc h2 { font-family: var(--font-serif); color: var(--color-jade); margin: 1.75rem 0 0.75rem; font-size: 1.3rem; }
+  .legal-doc p, .legal-doc li { color: var(--color-body); line-height: 1.8; }
+</style>

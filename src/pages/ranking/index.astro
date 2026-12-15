@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '翻墙宝 2026 机场推荐完整排行榜',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: b.reviewSlug
+      ? `https://fanqiangbao.blog/reviews/${b.reviewSlug}/`
+      : `https://fanqiangbao.blog/brands/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="机场推荐中心｜2026 热门机场排行榜｜翻墙宝"
+  description="翻墙宝全站固定编辑推荐排行榜，完整展示前六重点品牌及全部 30 家收录机场的入门套餐、流量、优惠码与官网入口。"
+  canonicalPath="/ranking/"
+  jsonLd={[itemListSchema]}
+>
+  <section class="ranking-hero">
+    <div class="container">
+      <span class="section-kicker">Airport Ranking · 02</span>
+      <h1 class="page-h1">2026 机场推荐中心与票券排行榜</h1>
+      <p class="page-lead">
+        全站固定展示顺序：前六名依次为快狸、极连云、光年梯、大佬云、光速云、暮光加速，其余品牌按原始收录清单去重后固定排列。
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="快速筛选条件">
+        <button type="button" class="filter-btn is-active" data-filter="all">全部品牌 ({BRANDS.length})</button>
+        <button type="button" class="filter-btn" data-filter="top6">六大重点品牌 (6)</button>
+        <button type="button" class="filter-btn" data-filter="yearly">含年付套餐</button>
+        <button type="button" class="filter-btn" data-filter="onetime">含一次性流量</button>
+        <button type="button" class="filter-btn" data-filter="coupon">提供优惠码</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="ticket-board" id="ranking-ticket-board">
+        {BRANDS.map((b) => {
+          const entry = b.monthlyPlans[0] || b.yearlyPlans[0] || b.oneTimePlans[0];
+          const hasYearly = b.yearlyPlans.length > 0;
+          const hasOnetime = b.oneTimePlans.length > 0;
+          const hasCoupon = Boolean(b.coupon);
+          return (
+            <article
+              class={`board-ticket ${b.rank <= 6 ? 'is-top6' : ''}`}
+              data-top6={String(b.isTopSix)}
+              data-yearly={String(hasYearly)}
+              data-onetime={String(hasOnetime)}
+              data-coupon={String(hasCoupon)}
+            >
+              <div class="board-left">
+                <span class="board-rank tabular-nums">#{String(b.rank).padStart(2, '0')}</span>
+                <img src={b.logo} alt={b.name} width="38" height="38" loading="lazy" />
+                <div>
+                  <h2 class="board-name">{b.name}</h2>
+                  <p class="board-tag">{b.shortTag}</p>
+                </div>
+              </div>
+
+              <div class="board-mid tabular-nums">
+                <div>
+                  <span class="m-lbl">入门套餐</span>
+                  <strong>{entry ? `¥${entry.price}/${entry.cycleLabel}` : '以官网为准'}</strong>
+                </div>
+                <div>
+                  <span class="m-lbl">流量额度</span>
+                  <strong>{entry?.trafficGb ? `${entry.trafficGb} GB` : '以官网为准'}</strong>
+                </div>
+                <div>
+                  <span class="m-lbl">优惠码</span>
+                  <strong>{b.coupon || '暂无'}</strong>
+                </div>
+                <div>
+                  <span class="m-lbl">周期覆盖</span>
+                  <strong>
+                    {[
+                      b.monthlyPlans.length ? '月付' : '',
+                      b.yearlyPlans.length ? '年付' : '',
+                      b.oneTimePlans.length ? '一次性' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' / ')}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="board-right">
+                <a href={b.reviewSlug ? `/reviews/${b.reviewSlug}/` : `/brands/${b.slug}/`} class="btn-outline">
+                  {b.reviewSlug ? '深度评测' : '品牌档案'}
+                </a>
+                <a href={b.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+                  前往官网 →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ranking-hero {
+    background-color: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0 0 1.25rem;
+    max-width: 48rem;
+    color: var(--color-body);
+  }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .filter-btn {
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-divider);
+    background: var(--color-white);
+    color: var(--color-body);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+  .filter-btn.is-active {
+    background: var(--color-jade);
+    border-color: var(--color-jade);
+    color: var(--color-white);
+  }
+  .ticket-board {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .board-ticket {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-left: 4px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+  .board-ticket.is-top6 {
+    border-left-color: var(--color-champagne);
+  }
+  .board-ticket[hidden] {
+    display: none;
+  }
+  .board-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .board-rank {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-jade);
+    min-width: 2.2rem;
+  }
+  .board-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--color-jade);
+  }
+  .board-tag {
+    margin: 0.1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+  .board-mid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem 1rem;
+  }
+  .m-lbl {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--color-muted);
+  }
+  .board-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  @media (min-width: 1024px) {
+    .board-ticket {
+      grid-template-columns: 1.3fr 1.6fr auto;
+      align-items: center;
+    }
+    .board-mid {
+      grid-template-columns: repeat(4, minmax(85px, 1fr));
+    }
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.board-ticket');
+
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-filter');
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      cards.forEach((card) => {
+        const el = card as HTMLElement;
+        if (mode === 'all') el.hidden = false;
+        else if (mode === 'top6') el.hidden = el.dataset.top6 !== 'true';
+        else if (mode === 'yearly') el.hidden = el.dataset.yearly !== 'true';
+        else if (mode === 'onetime') el.hidden = el.dataset.onetime !== 'true';
+        else if (mode === 'coupon') el.hidden = el.dataset.coupon !== 'true';
+      });
+    });
+  });
+</script>

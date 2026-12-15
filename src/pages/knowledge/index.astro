@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorldNetworkMap from '../../components/home/WorldNetworkMap.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const knowledgeGuides = guides.filter((g) =>
+  ['network-knowledge', 'cost-guide', 'risk-security'].includes(g.data.category)
+);
+---
+
+<BaseLayout
+  title="网络知识中心｜专线原理、流量倍率与延迟解析｜翻墙宝"
+  description="系统梳理 IPLC 与 IEPL 专线、区域延迟、流量倍率、AI 与 4K 影音带宽需求及账号安全常识。"
+  canonicalPath="/knowledge/"
+>
+  <section class="know-hero">
+    <div class="container">
+      <span class="section-kicker">Network Knowledge · 06</span>
+      <h1 class="page-h1">网络知识中心：专线、倍率与路由原理</h1>
+      <p class="page-lead">
+        理解底层线路、计费倍率和不同地区的网络延迟原因，才能在面对五花八门的套餐宣传时做出独立判断。
+      </p>
+    </div>
+  </section>
+
+  <WorldNetworkMap />
+
+  <section class="section-pad">
+    <div class="container">
+      <h2 class="section-title">核心知识与费用专题文章</h2>
+      <div class="know-grid">
+        {knowledgeGuides.map((g) => (
+          <a href={`/guides/${g.id}/`} class="know-card">
+            <span class="badge-jade">{g.data.categoryLabel}</span>
+            <h3>{g.data.title}</h3>
+            <p>{g.data.description}</p>
+            <span class="know-meta">更新：{g.data.updatedAt} · {g.data.readingTime}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .know-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0;
+    max-width: 46rem;
+    color: var(--color-body);
+  }
+  .know-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+    margin-top: 1.5rem;
+  }
+  .know-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.35rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+  .know-card:hover {
+    border-color: var(--color-champagne);
+    box-shadow: var(--shadow-card);
+  }
+  .know-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.18rem;
+    color: var(--color-jade);
+  }
+  .know-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+  .know-meta {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+  @media (min-width: 768px) {
+    .know-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1120px) {
+    .know-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

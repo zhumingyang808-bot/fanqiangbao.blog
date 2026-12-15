@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#FAF7F0" stroke="#073F3B" stroke-width="2"/>
+  <!-- 云与连接 -->
+  <path d="M20 40H44C47.8 40 50.5 37.2 50.5 33.8C50.5 30.6 48.2 28 45 27.6C44.2 22.5 39.8 18.8 34.5 18.8C29.8 18.8 25.8 21.6 24.2 25.8C23.5 25.6 22.8 25.5 22 25.5C17.8 25.5 14.5 28.8 14.5 32.8C14.5 36.8 17.5 40 20 40Z" stroke="#073F3B" stroke-width="2.2" stroke-linejoin="round"/>
+  <circle cx="24" cy="33" r="2.6" fill="#BD955B"/>
+  <circle cx="33" cy="29" r="2.6" fill="#073F3B"/>
+  <circle cx="42" cy="33" r="2.6" fill="#BD955B"/>
+  <path d="M26.2 32L30.8 29.8M35.2 29.8L39.8 32" stroke="#BD955B" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

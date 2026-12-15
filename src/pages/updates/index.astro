@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="更新记录｜翻墙宝" description="翻墙宝全站栏目建设、品牌数据库核查与专题文章发布更新日志。" canonicalPath="/updates/">
+  <section class="section-pad">
+    <div class="container-narrow legal-doc">
+      <span class="section-kicker">Changelog</span>
+      <h1>全站更新记录</h1>
+      <ul class="update-list">
+        <li>
+          <strong>2026-12-15 · 翻墙宝全站正式上线筹备</strong>
+          <p>完成环球宝匣视觉系统、30 家品牌数据库核对、六大重点品牌深度评测、八大内容中心、六款交互计算工具及 36 篇原创长文建设。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc { background: var(--color-white); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .legal-doc h1 { font-family: var(--font-serif); color: var(--color-jade); margin: 0.4rem 0 1rem; }
+  .update-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .update-list li { padding: 1rem; background: var(--color-ivory); border-left: 3px solid var(--color-champagne); border-radius: var(--radius-sm); }
+  .update-list strong { color: var(--color-jade); display: block; margin-bottom: 0.35rem; }
+  .update-list p { margin: 0; color: var(--color-body); }
+</style>

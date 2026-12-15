@@ -1,0 +1,201 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const troubleGuides = guides.filter((g) => g.data.category === 'troubleshooting');
+
+const symptoms = [
+  {
+    tag: '连通性异常',
+    title: '显示已连接但打不开网页',
+    keywords: '已连接 打不开 网页 超时 DNS 系统代理',
+    href: '/guides/connected-but-cant-open-pages/',
+    hint: '优先检查系统代理端口、本地系统时间与 DNS 解析模式。',
+  },
+  {
+    tag: '时段波动',
+    title: '白天正常，晚上高峰期容易卡顿',
+    keywords: '晚高峰 晚上 卡顿 变慢 丢包 拥堵',
+    href: '/guides/why-slow-at-night-peak/',
+    hint: '20:00–23:00 常见国际出口与节点负载上升，可切换备用地区或核查本地 Wi-Fi。',
+  },
+  {
+    tag: '运营商差异',
+    title: '手机热点正常，家庭宽带无法使用',
+    keywords: '手机热点 家庭宽带 路由器 DNS IPv6 无法使用',
+    href: '/guides/hotspot-works-broadband-fails/',
+    hint: '家庭宽带常见光猫 DNS 劫持或 IPv6 优先解析干扰，建议关闭路由器多余 DNS 过滤。',
+  },
+  {
+    tag: '退出残留',
+    title: '关闭客户端后电脑无法联网',
+    keywords: '关闭 客户端 断网 无法联网 代理残留 恢复',
+    href: '/guides/no-internet-after-closing-client/',
+    hint: '通常是因为未正常关闭“系统代理”开关，前往系统网络设置取消手动代理即可恢复。',
+  },
+];
+---
+
+<BaseLayout
+  title="故障排查中心｜断网、晚高峰卡顿与宽带异常定位｜翻墙宝"
+  description="按常见故障症状快速筛选排查步骤：已连接无法上网、晚高峰卡顿、宽带异常与退出客户端后断网恢复。"
+  canonicalPath="/troubleshooting/"
+>
+  <section class="tr-hero">
+    <div class="container">
+      <span class="section-kicker">Troubleshooting · 07</span>
+      <h1 class="page-h1">故障排查中心：按症状定位原因</h1>
+      <p class="page-lead">
+        遇到连不上、卡顿或退客户端后断网时，先输入关键词筛选症状，按照“现象 → 原因 → 检查 → 恢复”的顺序逐步排查。
+      </p>
+      <div class="tr-search-box">
+        <label for="tr-filter-input" class="sr-only">输入故障关键词</label>
+        <input type="search" id="tr-filter-input" placeholder="输入症状关键词，如：晚高峰、DNS、关闭后断网、热点..." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="symptom-grid" id="symptom-grid">
+        {symptoms.map((s) => (
+          <a href={s.href} class="symptom-card" data-keywords={`${s.title} ${s.keywords} ${s.hint}`}>
+            <span class="badge-gold">{s.tag}</span>
+            <h2>{s.title}</h2>
+            <p>{s.hint}</p>
+            <span class="symptom-go">查看完整排查步骤 →</span>
+          </a>
+        ))}
+      </div>
+
+      {troubleGuides.length > 0 && (
+        <div class="tr-extra">
+          <h2>全部排障专题文章 ({troubleGuides.length})</h2>
+          <div class="tr-list">
+            {troubleGuides.map((g) => (
+              <a href={`/guides/${g.id}/`} class="tr-row">
+                <strong>{g.data.title}</strong>
+                <span>{g.data.updatedAt} →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tr-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0 0 1.25rem;
+    max-width: 46rem;
+    color: var(--color-body);
+  }
+  .tr-search-box input {
+    width: 100%;
+    max-width: 520px;
+    min-height: 46px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--color-champagne);
+    border-radius: var(--radius-sm);
+    background: var(--color-white);
+    font-size: 0.95rem;
+  }
+  .symptom-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .symptom-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-left: 4px solid var(--color-jade);
+    border-radius: var(--radius-md);
+  }
+  .symptom-card[hidden] {
+    display: none;
+  }
+  .symptom-card:hover {
+    border-color: var(--color-champagne);
+    box-shadow: var(--shadow-card);
+  }
+  .symptom-card h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-jade);
+  }
+  .symptom-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+  .symptom-go {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-champagne);
+  }
+  .tr-extra {
+    margin-top: 2.75rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-divider);
+  }
+  .tr-extra h2 {
+    font-family: var(--font-serif);
+    color: var(--color-jade);
+    margin: 0 0 1rem;
+  }
+  .tr-list {
+    display: grid;
+    gap: 0.65rem;
+  }
+  .tr-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.95rem 1.15rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    color: var(--color-jade);
+  }
+  .tr-row span {
+    font-size: 0.84rem;
+    color: var(--color-muted);
+  }
+  @media (min-width: 768px) {
+    .symptom-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const input = document.getElementById('tr-filter-input') as HTMLInputElement | null;
+  const cards = document.querySelectorAll('.symptom-card');
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    cards.forEach((c) => {
+      const el = c as HTMLElement;
+      const kw = (el.dataset.keywords || '').toLowerCase();
+      el.hidden = q.length > 0 && !kw.includes(q);
+    });
+  });
+</script>

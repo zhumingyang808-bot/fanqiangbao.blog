@@ -1,0 +1,191 @@
+---
+const devices = [
+  {
+    id: 'windows',
+    name: 'Windows 电脑',
+    os: 'Windows 10 / 11 (x64 / ARM64)',
+    client: 'Clash Verge Rev · v2rayN 客户端',
+    href: '/guides/windows-proxy-clients/',
+    img: '/images/device-windows.webp',
+    alt: 'Windows 笔记本电脑产品展示图',
+  },
+  {
+    id: 'mac',
+    name: 'Mac 电脑',
+    os: 'macOS 12+ (Apple Silicon / Intel)',
+    client: 'Clash Verge Rev · Stash（基于 Mihomo 内核）',
+    href: '/guides/mac-proxy-clients/',
+    img: '/images/device-macos.webp',
+    alt: 'MacBook Pro 笔记本电脑产品展示图',
+  },
+  {
+    id: 'iphone',
+    name: 'iPhone',
+    os: 'iOS 15+ / iPadOS（需非国区 Apple ID）',
+    client: 'Shadowrocket · Quantumult X',
+    href: '/guides/iphone-proxy-clients/',
+    img: '/images/device-iphone.webp',
+    alt: 'iPhone 智能手机产品展示图',
+  },
+  {
+    id: 'android',
+    name: 'Android 手机',
+    os: 'Android 9+（HarmonyOS 4 兼容 APK；5.0+ 需专用版本）',
+    client: 'v2rayNG · FlClash',
+    href: '/guides/android-proxy-clients/',
+    img: '/images/device-android.webp',
+    alt: 'Android 旗舰手机产品展示图',
+  },
+];
+---
+
+<section id="devices" class="device-section" aria-labelledby="devices-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Device Entry</span>
+        <h2 id="devices-title" class="section-title">你用什么设备？</h2>
+        <p class="section-subtitle">先确定常用设备与系统版本，再匹配对应的客户端与订阅方案，避免买错软件或格式不兼容。</p>
+      </div>
+      <a href="/software/" class="btn-secondary-link">全部客户端指南 →</a>
+    </div>
+
+    <div class="device-grid">
+      {devices.map((dev) => (
+        <a href={dev.href} class="device-item">
+          <div class="device-visual">
+            <img
+              src={dev.img}
+              alt={dev.alt}
+              width="720"
+              height="540"
+              loading="eager"
+              class="device-photo"
+            />
+          </div>
+
+          <div class="device-info">
+            <h3 class="device-name">{dev.name}</h3>
+            <p class="device-os">{dev.os}</p>
+            <p class="device-client">{dev.client}</p>
+            <span class="device-cta">查看对应指南 →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .device-section {
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .device-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .device-item {
+    display: flex;
+    flex-direction: column;
+    padding: 0.9rem;
+    border-radius: var(--radius-md);
+    background-color: var(--color-ivory);
+    border: 1px solid rgba(228, 231, 227, 0.9);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+  }
+
+  .device-item:hover {
+    background-color: var(--color-warm-beige);
+    border-color: var(--color-champagne);
+    transform: translateY(-2px);
+  }
+
+  .device-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.75rem;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background-color: var(--color-ivory);
+  }
+
+  .device-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .device-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+  }
+
+  .device-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-jade);
+  }
+
+  .device-os {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    line-height: 1.45;
+  }
+
+  .device-client {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--color-graphite);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .device-cta {
+    margin-top: auto;
+    padding-top: 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .device-item:hover .device-cta {
+    color: var(--color-champagne-dark);
+  }
+
+  @media (min-width: 1024px) {
+    .device-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .device-item {
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0.5rem 1.25rem;
+      border-right: 1px solid var(--color-divider);
+    }
+
+    .device-item:last-child {
+      border-right: none;
+    }
+
+    .device-item:hover {
+      background-color: rgba(245, 239, 229, 0.55);
+      border-radius: var(--radius-md);
+    }
+  }
+</style>

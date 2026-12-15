@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS } from '../../data/clients';
+
+const deviceGuides = [
+  { name: 'Windows 电脑', href: '/guides/windows-proxy-clients/', rec: 'Clash Verge Rev / v2rayN' },
+  { name: 'Mac 电脑', href: '/guides/mac-proxy-clients/', rec: 'Clash Verge Rev / Mihomo' },
+  { name: 'iPhone / iPad', href: '/guides/iphone-proxy-clients/', rec: 'Shadowrocket / Quantumult X' },
+  { name: 'Android 手机', href: '/guides/android-proxy-clients/', rec: 'v2rayNG / FlClash' },
+];
+---
+
+<BaseLayout
+  title="翻墙软件中心｜客户端下载渠道、内核与设备指南｜翻墙宝"
+  description="区分桌面客户端、移动端客户端与网络内核，提供 Windows、macOS、iPhone 与 Android 常用软件官方来源及教程入口。"
+  canonicalPath="/software/"
+>
+  <section class="soft-hero">
+    <div class="container">
+      <span class="section-kicker">Software Center · 05</span>
+      <h1 class="page-h1">翻墙软件中心：客户端与网络内核索引</h1>
+      <p class="page-lead">
+        客户端软件负责在本地设备运行代理与分流规则，网络内核负责底层协议解析。所有下载链接均核对至官方开源仓库或应用商店。
+      </p>
+
+      <div class="device-strip">
+        {deviceGuides.map((d) => (
+          <a href={d.href} class="strip-card">
+            <strong>{d.name}</strong>
+            <span>{d.rec}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="platform-filter" role="group" aria-label="按类别筛选软件">
+        <button type="button" class="pf-btn is-active" data-kind="all">全部 ({CLIENTS.length})</button>
+        <button type="button" class="pf-btn" data-kind="桌面客户端">桌面客户端</button>
+        <button type="button" class="pf-btn" data-kind="移动端客户端">移动端客户端</button>
+        <button type="button" class="pf-btn" data-kind="网络内核">网络内核</button>
+      </div>
+
+      <div class="soft-store-grid" id="soft-store-grid">
+        {CLIENTS.map((c) => (
+          <article class="store-card" data-kind={c.kind}>
+            <div class="store-top">
+              <span class="badge-jade">{c.kind}</span>
+              <span class="store-diff">{c.difficulty}</span>
+            </div>
+            <h2>{c.name}</h2>
+            <p class="store-platforms">支持平台：{c.platforms.join(' / ')}</p>
+            <p class="store-summary">{c.summary}</p>
+            <div class="store-compat"><strong>兼容性：</strong>{c.compatibility}</div>
+            <div class="store-meta">核查日期：{c.checkedAt}</div>
+            <div class="store-actions">
+              <a href={c.guideHref} class="btn-primary">阅读专题指南 →</a>
+              <a href={c.officialUrl} target="_blank" rel="noopener noreferrer" class="btn-outline">
+                {c.officialChannel} ↗
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .soft-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0 0 1.5rem;
+    max-width: 46rem;
+    color: var(--color-body);
+  }
+  .device-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.75rem;
+  }
+  .strip-card {
+    padding: 0.9rem 1.1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .strip-card:hover {
+    border-color: var(--color-champagne);
+  }
+  .strip-card strong {
+    color: var(--color-jade);
+  }
+  .strip-card span {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+  .platform-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+  }
+  .pf-btn {
+    min-height: 40px;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-divider);
+    background: var(--color-white);
+    color: var(--color-body);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pf-btn.is-active {
+    background: var(--color-jade);
+    border-color: var(--color-jade);
+    color: var(--color-white);
+  }
+  .soft-store-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .store-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+  .store-card[hidden] {
+    display: none;
+  }
+  .store-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .store-diff {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+  .store-card h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--color-jade);
+  }
+  .store-platforms {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-champagne);
+  }
+  .store-summary {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+  .store-compat {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--color-ivory);
+    border-radius: var(--radius-sm);
+    color: var(--color-graphite);
+  }
+  .store-meta {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+  .store-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding-top: 0.25rem;
+  }
+  @media (min-width: 768px) {
+    .soft-store-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const btns = document.querySelectorAll('.pf-btn');
+  const cards = document.querySelectorAll('.store-card');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const kind = btn.getAttribute('data-kind');
+      btns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      cards.forEach((c) => {
+        const el = c as HTMLElement;
+        el.hidden = kind !== 'all' && el.dataset.kind !== kind;
+      });
+    });
+  });
+</script>

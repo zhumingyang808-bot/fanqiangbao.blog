@@ -1,0 +1,186 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+const desktopHero = path.resolve('public/images/hero-treasure-real-desktop.webp');
+const mobileHero = path.resolve('public/images/hero-treasure-real-mobile.webp');
+
+if (!fs.existsSync(desktopHero) || !fs.existsSync(mobileHero)) {
+  throw new Error('Missing required Hero assets: hero-treasure-real-desktop.webp / hero-treasure-real-mobile.webp');
+}
+---
+
+<section class="hero-section" aria-labelledby="hero-title">
+  <div class="hero-bg">
+    <picture>
+      <source media="(max-width: 767px)" srcset="/images/hero-treasure-real-mobile.webp" type="image/webp" />
+      <img
+        src="/images/hero-treasure-real-desktop.webp"
+        alt="环球宝匣墨玉绿金属旅行箱与黄铜指南针"
+        width="1024"
+        height="409"
+        fetchpriority="high"
+        loading="eager"
+        class="hero-bg-img"
+      />
+    </picture>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="hero-year-eyebrow">2026 年度指南 · 2027 选购前瞻</p>
+      <h1 id="hero-title" class="hero-h1">
+        <span class="hero-line">翻墙工具怎么选？</span>
+        <span class="hero-line">从你的设备开始。</span>
+      </h1>
+      <p class="hero-subtitle">
+        比较热门机场、VPN与客户端软件的价格、功能和使用条件，找到适合自己的网络方案。
+      </p>
+      <div class="hero-actions">
+        <a href="#devices" class="btn-primary">按设备选择 →</a>
+        <a href="/ranking/" class="btn-secondary-link">查看机场榜单 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-section {
+    position: relative;
+    background-color: #EFE6D8;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: relative;
+    width: 100%;
+    order: 2;
+  }
+
+  .hero-bg-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    padding-top: 1.5rem;
+    padding-bottom: 1.25rem;
+  }
+
+  .hero-copy {
+    max-width: 560px;
+  }
+
+  .hero-year-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+    color: var(--color-jade);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-year-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1.5px;
+    background-color: var(--color-champagne);
+  }
+
+  .hero-h1 {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.1rem, 1.45rem + 2.45vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--color-jade);
+    letter-spacing: -0.01em;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .hero-subtitle {
+    margin: 0 0 1.6rem;
+    max-width: 30rem;
+    font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.125rem);
+    line-height: 1.72;
+    color: var(--color-graphite);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.95rem 1.75rem;
+  }
+
+  @media (max-width: 767px) {
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero-inner {
+      order: 1;
+      padding-top: 1.35rem;
+      padding-bottom: 0.75rem;
+    }
+    .hero-bg {
+      order: 2;
+      padding-inline: 0.75rem;
+      padding-bottom: 1.15rem;
+    }
+    .hero-bg-img {
+      border-radius: var(--radius-md);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero-section {
+      min-height: 490px;
+      height: clamp(500px, 40vw, 576px);
+      display: flex;
+      align-items: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .hero-bg picture,
+    .hero-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+    .hero-inner {
+      padding-block: 2.25rem;
+    }
+    .hero-copy {
+      max-width: 46%;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .hero-section {
+      min-height: 560px;
+      height: clamp(560px, 40vw, 640px);
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .hero-section {
+      min-height: 660px;
+      height: clamp(660px, 38vw, 740px);
+    }
+  }
+</style>

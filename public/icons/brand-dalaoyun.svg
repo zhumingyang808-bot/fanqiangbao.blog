@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#F5EFE5" stroke="#BD955B" stroke-width="1.8"/>
+  <!-- 云与几何盾形 -->
+  <path d="M32 14L47 20V33C47 41.5 40.5 47.8 32 51C23.5 47.8 17 41.5 17 33V20L32 14Z" fill="#073F3B" stroke="#BD955B" stroke-width="1.6"/>
+  <path d="M25 36H39C41.2 36 43 34.4 43 32.3C43 30.4 41.6 28.8 39.7 28.6C39 25.8 36.5 24 33.5 24C30.8 24 28.6 25.5 27.6 27.8C25.5 28.1 24 29.8 24 31.9C24 34.2 25.6 36 25 36Z" stroke="#DCC39A" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,184 @@
+---
+const tools = [
+  {
+    id: 'cost-calculator',
+    title: '套餐费用计算器',
+    desc: '输入单期价格与周期，自动核算月付、季付、半年与全年总支出及差额。',
+    href: '/tools/#cost-calculator',
+    featured: true,
+  },
+  {
+    id: 'traffic-estimator',
+    title: '月流量估算器',
+    desc: '按网页浏览、高清视频、视频会议与 AI 使用时长估算月需流量。',
+    href: '/tools/#traffic-estimator',
+    featured: true,
+  },
+  {
+    id: 'multiplier-calculator',
+    title: '流量倍率计算器',
+    desc: '输入套餐总额与节点倍率，换算理论实际可用流量。',
+    href: '/tools/#multiplier-calculator',
+    featured: false,
+  },
+  {
+    id: 'cost-per-gb',
+    title: '每 GB 成本计算器',
+    desc: '对比不同周期套餐的标准单价与折算真实每 GB 使用成本。',
+    href: '/tools/#cost-per-gb',
+    featured: false,
+  },
+  {
+    id: 'brand-compare',
+    title: '品牌自由比较工具',
+    desc: '从 30 家收录品牌中任选 2–4 家并排对比核心参数。',
+    href: '/tools/#brand-compare',
+    featured: false,
+  },
+  {
+    id: 'bandwidth-converter',
+    title: '带宽与下载速度换算器',
+    desc: '支持 Mbps、MB/s 与文件大小、预计下载时间双向实时换算。',
+    href: '/tools/#bandwidth-converter',
+    featured: false,
+  },
+];
+---
+
+<section class="toolbox-section section-pad" aria-labelledby="toolbox-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Treasure Box Utilities</span>
+        <h2 id="toolbox-title" class="section-title">翻墙宝工具箱</h2>
+        <p class="section-subtitle">打开宝匣的六件实用核算工具，全部采用本地即时计算与边界校验，无任何虚假推荐逻辑。</p>
+      </div>
+      <a href="/tools/" class="btn-secondary-link">打开完整工具箱 →</a>
+    </div>
+
+    <div class="toolbox-asymmetric">
+      {tools.map((tool, index) => (
+        <a href={tool.href} class={`tool-tile ${tool.featured ? 'is-featured' : ''}`}>
+          <div class="tool-icon-box" aria-hidden="true">
+            <span class="tool-num tabular-nums">0{index + 1}</span>
+          </div>
+          <div class="tool-body">
+            <h3 class="tool-title">{tool.title}</h3>
+            <p class="tool-desc">{tool.desc}</p>
+            <span class="tool-action">立即使用 →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .toolbox-section {
+    background-color: var(--color-ivory);
+  }
+
+  .toolbox-asymmetric {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tool-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.35rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .tool-tile:hover {
+    border-color: var(--color-champagne);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .tool-tile.is-featured {
+    background: linear-gradient(135deg, #073F3B 0%, #042E2D 100%);
+    border-color: var(--color-champagne);
+    color: var(--color-ivory);
+  }
+
+  .tool-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--color-warm-beige);
+    border: 1px solid var(--color-brass-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .tool-tile.is-featured .tool-icon-box {
+    background-color: rgba(189, 149, 91, 0.22);
+    border-color: var(--color-champagne);
+  }
+
+  .tool-num {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-jade);
+  }
+
+  .tool-tile.is-featured .tool-num {
+    color: var(--color-brass-light);
+  }
+
+  .tool-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--color-jade);
+  }
+
+  .tool-tile.is-featured .tool-title {
+    color: var(--color-white);
+  }
+
+  .tool-desc {
+    margin: 0 0 0.75rem;
+    font-size: 0.88rem;
+    color: var(--color-body);
+    line-height: 1.6;
+  }
+
+  .tool-tile.is-featured .tool-desc {
+    color: rgba(250, 247, 240, 0.82);
+  }
+
+  .tool-action {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-champagne);
+  }
+
+  .tool-tile.is-featured .tool-action {
+    color: var(--color-brass-light);
+  }
+
+  @media (min-width: 768px) {
+    .toolbox-asymmetric {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .toolbox-asymmetric {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .tool-tile.is-featured {
+      grid-column: span 2;
+      padding: 1.75rem;
+    }
+  }
+</style>

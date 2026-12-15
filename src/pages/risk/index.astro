@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const riskGuides = guides.filter((g) => g.data.category === 'risk-security');
+---
+
+<BaseLayout
+  title="风险指南与账号安全｜长期订阅与订阅保护｜翻墙宝"
+  description="新手购买机场避坑清单、为什么不建议盲目购买多年套餐，以及订阅链接泄露后的应急处理与隐私保护。"
+  canonicalPath="/risk/"
+>
+  <section class="risk-hero">
+    <div class="container">
+      <span class="section-kicker">Risk & Security</span>
+      <h1 class="page-h1">风险指南：理性评估周期与账号安全</h1>
+      <p class="page-lead">代理服务属于长期动态变化的网络工具，控制单次预付周期并保护订阅链接，能有效降低使用风险。</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="risk-grid">
+        {riskGuides.map((g) => (
+          <a href={`/guides/${g.id}/`} class="risk-card">
+            <span class="badge-gold">{g.data.categoryLabel}</span>
+            <h2>{g.data.title}</h2>
+            <p>{g.data.description}</p>
+            <span>阅读完整指南 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .risk-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 { margin: 0.4rem 0 0.6rem; font-family: var(--font-serif); color: var(--color-jade); }
+  .page-lead { margin: 0; color: var(--color-body); }
+  .risk-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+  .risk-card {
+    display: flex; flex-direction: column; gap: 0.65rem;
+    padding: 1.5rem; background: var(--color-white);
+    border: 1px solid var(--color-divider); border-left: 4px solid var(--color-champagne);
+    border-radius: var(--radius-md);
+  }
+  .risk-card h2 { margin: 0; font-family: var(--font-serif); font-size: 1.22rem; color: var(--color-jade); }
+  .risk-card p { margin: 0; color: var(--color-body); flex: 1; }
+  .risk-card span:last-child { font-size: 0.875rem; font-weight: 600; color: var(--color-jade); }
+  @media (min-width: 768px) { .risk-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

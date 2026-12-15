@@ -1,0 +1,135 @@
+---
+import { SCENARIOS } from '../../data/scenarios';
+---
+
+<section class="scenario-section section-pad" aria-labelledby="scenario-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Usage Scenarios</span>
+        <h2 id="scenario-title" class="section-title">不同使用场景怎么选</h2>
+        <p class="section-subtitle">根据真实流量消耗、设备数量与使用频率评估预算，避免为用不到的配额多付月费。</p>
+      </div>
+    </div>
+
+    <div class="scenario-grid">
+      {SCENARIOS.map((item, idx) => (
+        <article class="scenario-card">
+          <div class="scenario-head">
+            <span class="scenario-index tabular-nums">0{idx + 1}</span>
+            <div>
+              <h3 class="scenario-title">{item.title}</h3>
+              <p class="scenario-sub">{item.subtitle}</p>
+            </div>
+          </div>
+          <p class="scenario-need">{item.needSummary}</p>
+          <p class="scenario-budget">{item.budgetHint}</p>
+          <p class="scenario-caution">注意：{item.caution}</p>
+          <a href={item.guideHref} class="scenario-link">{item.guideLabel} →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .scenario-section {
+    background-color: var(--color-warm-beige);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .scenario-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 1.5rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .scenario-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .scenario-index {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-brass-light);
+    color: var(--color-champagne);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.88rem;
+  }
+
+  .scenario-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-jade);
+  }
+
+  .scenario-sub {
+    margin: 0.1rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  .scenario-need {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-graphite);
+  }
+
+  .scenario-budget {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    background-color: var(--color-ivory);
+    border-left: 3px solid var(--color-champagne);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .scenario-caution {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+
+  .scenario-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-jade);
+    border-bottom: 1px solid var(--color-brass-light);
+    align-self: flex-start;
+    padding-bottom: 0.15rem;
+  }
+
+  @media (min-width: 768px) {
+    .scenario-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .scenario-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

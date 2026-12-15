@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 44" fill="none">
+  <g transform="translate(2, 2)">
+    <rect width="40" height="40" rx="9" fill="#042E2D"/>
+    <rect x="1.5" y="1.5" width="37" height="37" rx="7.5" stroke="#BD955B" stroke-width="1.1"/>
+    <path d="M8.5 14.5L12.5 9H27.5L31.5 14.5H8.5Z" fill="#073F3B" stroke="#DCC39A" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M10.5 14.5H29.5L27.8 18H12.2L10.5 14.5Z" fill="#BD955B"/>
+    <path d="M20 10.5L21.1 13.9L24.5 15L21.1 16.1L20 19.5L18.9 16.1L15.5 15L18.9 13.9L20 10.5Z" fill="#042E2D" stroke="#DCC39A" stroke-width="0.9"/>
+    <rect x="8.5" y="18" width="23" height="13.5" rx="2" fill="#073F3B" stroke="#DCC39A" stroke-width="1.4"/>
+    <path d="M8.5 22.5H31.5" stroke="#DCC39A" stroke-width="1" stroke-opacity="0.8"/>
+    <rect x="18" y="20.5" width="4" height="4.5" rx="0.8" fill="#DCC39A"/>
+  </g>
+  <text x="52" y="28.5" fill="#FAF7F0" font-family="'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif" font-size="23" font-weight="700" letter-spacing="1.5">翻墙宝</text>
+</svg>

@@ -1,0 +1,700 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { getBrandBySlug } from '../data/brands';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  categoryLabel: string;
+  categoryHref: string;
+  publishedAt: string;
+  updatedAt: string;
+  readingTime: string;
+  coreConclusion: string;
+  canonicalPath: string;
+  headings: HeadingItem[];
+  brandSlug?: string;
+  faqs?: { question: string; answer: string }[];
+  related?: { title: string; href: string }[];
+  prevArticle?: { title: string; href: string } | null;
+  nextArticle?: { title: string; href: string } | null;
+}
+
+const {
+  title,
+  description,
+  categoryLabel,
+  categoryHref,
+  publishedAt,
+  updatedAt,
+  readingTime,
+  coreConclusion,
+  canonicalPath,
+  headings,
+  brandSlug,
+  faqs = [],
+  related = [],
+  prevArticle = null,
+  nextArticle = null,
+} = Astro.props;
+
+const brand = brandSlug ? getBrandBySlug(brandSlug) : undefined;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: '首页', item: 'https://fanqiangbao.blog/' },
+    { '@type': 'ListItem', position: 2, name: categoryLabel, item: `https://fanqiangbao.blog${categoryHref}` },
+    { '@type': 'ListItem', position: 3, name: title, item: `https://fanqiangbao.blog${canonicalPath}` },
+  ],
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  inLanguage: 'zh-CN',
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': `https://fanqiangbao.blog${canonicalPath}`,
+  },
+  publisher: { '@id': 'https://fanqiangbao.blog/#organization' },
+};
+
+const schemas: Record<string, unknown>[] = [breadcrumbSchema, articleSchema];
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${title}｜翻墙宝`}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  jsonLd={schemas}
+>
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" id="reading-progress-bar"></div>
+  </div>
+
+  <article class="article-shell">
+    <div class="container-narrow">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href={categoryHref}>{categoryLabel}</a>
+        <span aria-hidden="true">/</span>
+        <span class="crumb-current">{title}</span>
+      </nav>
+
+      <header class="article-header">
+        <span class="badge-gold">{categoryLabel}</span>
+        <h1 class="article-h1">{title}</h1>
+        <p class="article-summary">{description}</p>
+        <div class="article-meta">
+          <span>发布日期：{publishedAt}</span>
+          <span>最近更新：{updatedAt}</span>
+          <span>预计阅读：{readingTime}</span>
+        </div>
+      </header>
+
+      <div class="article-grid">
+        <div class="article-main">
+          {tocHeadings.length > 0 && (
+            <details class="mobile-toc">
+              <summary>文章目录（点击展开）</summary>
+              <ul>
+                {tocHeadings.map((h) => (
+                  <li class={`toc-depth-${h.depth}`}>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+
+          <div class="callout-conclusion">
+            <div class="callout-label">核心结论</div>
+            <p>{coreConclusion}</p>
+          </div>
+
+          {brand && (
+            <div class="brand-inline-ledger">
+              <div class="ledger-head">
+                <div class="ledger-title-group">
+                  <img src={brand.logo} alt={brand.name} width="38" height="38" />
+                  <div>
+                    <strong>{brand.name}（TOP {String(brand.rank).padStart(2, '0')}）</strong>
+                    <span>{brand.shortTag}</span>
+                  </div>
+                </div>
+                <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+                  前往官网 →
+                </a>
+              </div>
+              {brand.coupon && (
+                <p class="ledger-coupon">
+                  优惠码：<strong>{brand.coupon}</strong>
+                  {brand.couponNote ? `（${brand.couponNote}）` : ''}
+                </p>
+              )}
+            </div>
+          )}
+
+          <div class="prose" id="article-prose">
+            <slot />
+          </div>
+
+          {faqs.length > 0 && (
+            <section class="article-faq" aria-labelledby="article-faq-title">
+              <h2 id="article-faq-title">常见问题解答</h2>
+              <div class="article-faq-list">
+                {faqs.map((f) => (
+                  <details class="article-faq-item">
+                    <summary>{f.question}</summary>
+                    <p>{f.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {related.length > 0 && (
+            <section class="article-related" aria-labelledby="related-title">
+              <h2 id="related-title">相关推荐阅读</h2>
+              <div class="related-grid">
+                {related.map((r) => (
+                  <a href={r.href} class="related-card">
+                    <span>{r.title}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {(prevArticle || nextArticle) && (
+            <nav class="article-pager" aria-label="上下篇导航">
+              {prevArticle ? (
+                <a href={prevArticle.href} class="pager-link">
+                  <span class="pager-dir">← 上一篇</span>
+                  <strong>{prevArticle.title}</strong>
+                </a>
+              ) : (
+                <span></span>
+              )}
+              {nextArticle && (
+                <a href={nextArticle.href} class="pager-link is-next">
+                  <span class="pager-dir">下一篇 →</span>
+                  <strong>{nextArticle.title}</strong>
+                </a>
+              )}
+            </nav>
+          )}
+        </div>
+
+        <aside class="article-sidebar" aria-label="文章目录">
+          {tocHeadings.length > 0 && (
+            <div class="sticky-toc">
+              <div class="toc-title">本文目录</div>
+              <ul class="toc-list" id="desktop-toc-list">
+                {tocHeadings.map((h) => (
+                  <li class={`toc-item toc-depth-${h.depth}`}>
+                    <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+                  </li>
+                ))}
+              </ul>
+              <button type="button" class="back-to-top" id="back-to-top-btn">↑ 返回顶部</button>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .reading-progress-track {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: transparent;
+    z-index: 55;
+  }
+
+  .reading-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-jade), var(--color-champagne));
+    transition: width 60ms linear;
+  }
+
+  .article-shell {
+    padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(3.5rem, 5vw, 5rem);
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    color: var(--color-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-jade);
+    text-decoration: underline;
+  }
+
+  .crumb-current {
+    color: var(--color-jade);
+    font-weight: 500;
+  }
+
+  .article-header {
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid var(--color-divider);
+    margin-bottom: 2rem;
+  }
+
+  .article-h1 {
+    margin: 0.75rem 0 0.85rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    line-height: 1.25;
+    color: var(--color-jade);
+  }
+
+  .article-summary {
+    margin: 0 0 1rem;
+    max-width: 48rem;
+    font-size: 1.05rem;
+    color: var(--color-body);
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.84rem;
+    color: var(--color-muted);
+  }
+
+  .article-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .article-main {
+    min-width: 0;
+    max-width: var(--article-max);
+  }
+
+  .mobile-toc {
+    margin-bottom: 1.5rem;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .mobile-toc summary {
+    font-weight: 600;
+    color: var(--color-jade);
+    cursor: pointer;
+  }
+
+  .mobile-toc ul {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .mobile-toc .toc-depth-3 {
+    padding-left: 1rem;
+    color: var(--color-muted);
+  }
+
+  .callout-conclusion {
+    padding: 1.25rem 1.35rem;
+    margin-bottom: 1.75rem;
+    background-color: var(--color-callout-conclusion-bg);
+    border-left: 4px solid var(--color-callout-conclusion-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .callout-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-jade);
+    margin-bottom: 0.35rem;
+  }
+
+  .callout-conclusion p {
+    margin: 0;
+    color: var(--color-graphite);
+    font-size: 0.96rem;
+  }
+
+  .brand-inline-ledger {
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.75rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-brass-light);
+    border-radius: var(--radius-md);
+  }
+
+  .ledger-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.9rem;
+  }
+
+  .ledger-title-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .ledger-title-group strong {
+    display: block;
+    color: var(--color-jade);
+    font-size: 1.05rem;
+  }
+
+  .ledger-title-group span {
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+
+  .ledger-coupon {
+    margin: 0.75rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px dashed var(--color-divider);
+    font-size: 0.86rem;
+    color: var(--color-body);
+  }
+
+  .prose :global(h2) {
+    margin: 2.25rem 0 0.9rem;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--color-jade);
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .prose :global(h3) {
+    margin: 1.65rem 0 0.65rem;
+    font-size: 1.18rem;
+    color: var(--color-dark-cyan);
+  }
+
+  .prose :global(p) {
+    margin: 0 0 1.15rem;
+    color: var(--color-graphite);
+    line-height: 1.85;
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1.25rem;
+    padding-left: 1.4rem;
+    color: var(--color-graphite);
+  }
+
+  .prose :global(li) {
+    margin-bottom: 0.45rem;
+  }
+
+  .prose :global(blockquote) {
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-callout-cost-bg);
+    border-left: 4px solid var(--color-callout-cost-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-graphite);
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    font-size: 0.92rem;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--color-divider);
+    text-align: left;
+  }
+
+  .prose :global(th) {
+    background-color: var(--color-warm-beige);
+    color: var(--color-jade);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .prose :global(a) {
+    color: var(--color-jade);
+    text-decoration: underline;
+    text-decoration-color: var(--color-champagne);
+    text-underline-offset: 3px;
+  }
+
+  .article-faq {
+    margin-top: 2.5rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .article-faq h2,
+  .article-related h2 {
+    font-family: var(--font-serif);
+    color: var(--color-jade);
+    margin: 0 0 1rem;
+  }
+
+  .article-faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .article-faq-item {
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+  }
+
+  .article-faq-item summary {
+    font-weight: 600;
+    color: var(--color-jade);
+    cursor: pointer;
+  }
+
+  .article-faq-item p {
+    margin: 0.65rem 0 0;
+    font-size: 0.92rem;
+    color: var(--color-body);
+  }
+
+  .article-related {
+    margin-top: 2.25rem;
+  }
+
+  .related-grid {
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .related-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    color: var(--color-jade);
+  }
+
+  .related-card:hover {
+    border-color: var(--color-champagne);
+  }
+
+  .article-pager {
+    margin-top: 2.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-divider);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .pager-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.95rem 1.1rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+  }
+
+  .pager-link.is-next {
+    text-align: right;
+  }
+
+  .pager-dir {
+    font-size: 0.78rem;
+    color: var(--color-champagne);
+    font-weight: 600;
+  }
+
+  .pager-link strong {
+    font-size: 0.94rem;
+    color: var(--color-jade);
+  }
+
+  .article-sidebar {
+    display: none;
+  }
+
+  .sticky-toc {
+    position: sticky;
+    top: calc(var(--header-height) + 1.5rem);
+    padding: 1.25rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .toc-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--color-jade);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.86rem;
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  .toc-depth-3 {
+    padding-left: 0.85rem;
+  }
+
+  .toc-item a {
+    color: var(--color-body);
+    display: block;
+    line-height: 1.45;
+  }
+
+  .toc-item a:hover,
+  .toc-item a.is-current {
+    color: var(--color-jade);
+    font-weight: 600;
+  }
+
+  .back-to-top {
+    margin-top: 1rem;
+    width: 100%;
+    min-height: 38px;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+    color: var(--color-jade);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  @media (min-width: 768px) {
+    .article-pager {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .article-grid {
+      grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+      gap: 3rem;
+    }
+    .mobile-toc {
+      display: none;
+    }
+    .article-sidebar {
+      display: block;
+    }
+  }
+</style>
+
+<script>
+  const progressBar = document.getElementById('reading-progress-bar');
+  const prose = document.getElementById('article-prose');
+  const backBtn = document.getElementById('back-to-top-btn');
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!progressBar || !prose) return;
+      const rect = prose.getBoundingClientRect();
+      const total = prose.offsetHeight - window.innerHeight * 0.6;
+      const scrolled = Math.max(0, -rect.top);
+      const pct = total > 0 ? Math.min(100, (scrolled / total) * 100) : 0;
+      progressBar.style.width = `${pct.toFixed(1)}%`;
+    },
+    { passive: true }
+  );
+
+  backBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  const tocLinks = document.querySelectorAll('[data-toc-link]');
+  if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((l) => l.classList.toggle('is-current', l.getAttribute('data-toc-link') === id));
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -70% 0px' }
+    );
+    document.querySelectorAll('#article-prose h2, #article-prose h3').forEach((h) => observer.observe(h));
+  }
+</script>

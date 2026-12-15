@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { ARTICLE_CATEGORIES } from '../../data/categories';
+
+const guides = await getCollection('guides');
+const reviews = await getCollection('reviews');
+---
+
+<BaseLayout
+  title="全部专题与指南目录｜翻墙宝"
+  description="翻墙宝全站 36 篇原创专题文章目录，按核心选购、品牌评测、设备指南、软件专题、费用、网络知识、故障排查与风险指南分类浏览。"
+  canonicalPath="/guides/"
+>
+  <section class="guides-hero">
+    <div class="container">
+      <span class="section-kicker">Editorial Archive</span>
+      <h1 class="page-h1">全部专题与指南目录</h1>
+      <p class="page-lead">共收录 {guides.length + reviews.length} 篇独立长文，覆盖从新手入门、设备选型到品牌深度拆解的完整内容体系。</p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container archive-wrap">
+      {ARTICLE_CATEGORIES.map((cat) => {
+        const items =
+          cat.id === 'brand-review'
+            ? reviews.map((r) => ({ title: r.data.title, desc: r.data.description, href: `/reviews/${r.id}/`, updated: r.data.updatedAt, rt: r.data.readingTime }))
+            : guides
+                .filter((g) => g.data.category === cat.id)
+                .map((g) => ({ title: g.data.title, desc: g.data.description, href: `/guides/${g.id}/`, updated: g.data.updatedAt, rt: g.data.readingTime }));
+        return (
+          <section class="cat-block">
+            <div class="cat-head">
+              <h2>{cat.label}（{items.length}）</h2>
+              <p>{cat.description}</p>
+            </div>
+            <div class="cat-grid">
+              {items.map((item) => (
+                <a href={item.href} class="archive-card">
+                  <h3>{item.title}</h3>
+                  <p>{item.desc}</p>
+                  <span>更新：{item.updated} · {item.rt}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead { margin: 0; color: var(--color-body); }
+  .archive-wrap { display: grid; gap: 2.5rem; }
+  .cat-head h2 {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-serif);
+    color: var(--color-jade);
+  }
+  .cat-head p { margin: 0 0 1rem; font-size: 0.9rem; color: var(--color-muted); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .archive-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+  .archive-card:hover { border-color: var(--color-champagne); }
+  .archive-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    color: var(--color-jade);
+  }
+  .archive-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+  .archive-card span {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+  @media (min-width: 768px) {
+    .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1120px) {
+    .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

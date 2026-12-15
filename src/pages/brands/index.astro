@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="全部品牌资料档案｜30 家机场套餐与优惠码汇总｜翻墙宝"
+  description="翻墙宝收录的全部 30 家机场品牌基础资料、入门套餐价格、流量额度、优惠码及官网直达入口。"
+  canonicalPath="/brands/"
+>
+  <section class="brands-hero">
+    <div class="container">
+      <span class="section-kicker">Brand Directory</span>
+      <h1 class="page-h1">全部品牌资料档案（{BRANDS.length} 家）</h1>
+      <p class="page-lead">
+        按本站固定顺序整理全部收录品牌的入门方案、优惠码及限制说明。前六名另设有完整独立深度评测。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="brand-dir-grid">
+        {BRANDS.map((b) => {
+          const entry = b.monthlyPlans[0] || b.yearlyPlans[0] || b.oneTimePlans[0];
+          return (
+            <article class="dir-card">
+              <div class="dir-top">
+                <span class="dir-rank tabular-nums">#{String(b.rank).padStart(2, '0')}</span>
+                <h2>{b.name}</h2>
+                {b.coupon && <span class="badge-gold">{b.coupon}</span>}
+              </div>
+              <p class="dir-tag">{b.shortTag}</p>
+              <div class="dir-price tabular-nums">
+                {entry ? `入门 ¥${entry.price}/${entry.cycleLabel}` : '以官网为准'}
+                {entry?.trafficGb ? ` · ${entry.trafficGb} GB` : ''}
+              </div>
+              <div class="dir-links">
+                <a href={b.reviewSlug ? `/reviews/${b.reviewSlug}/` : `/brands/${b.slug}/`} class="btn-outline">
+                  {b.reviewSlug ? '深度评测' : '查看档案'}
+                </a>
+                <a href={b.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+                  官网 →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brands-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead { margin: 0; color: var(--color-body); }
+  .brand-dir-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .dir-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 1.25rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+  .dir-top {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .dir-rank {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--color-champagne);
+  }
+  .dir-top h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-jade);
+    flex: 1;
+  }
+  .dir-tag { margin: 0; font-size: 0.85rem; color: var(--color-muted); }
+  .dir-price { font-size: 0.92rem; font-weight: 600; color: var(--color-graphite); flex: 1; }
+  .dir-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  @media (min-width: 768px) {
+    .brand-dir-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1120px) {
+    .brand-dir-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

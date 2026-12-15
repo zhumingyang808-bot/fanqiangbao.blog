@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="免责声明｜翻墙宝" description="关于第三方服务价格变动、推广链接与网络体验差异的免责声明。" canonicalPath="/disclaimer/">
+  <section class="section-pad">
+    <div class="container-narrow legal-doc">
+      <span class="section-kicker">Disclaimer</span>
+      <h1>免责声明</h1>
+      <p>第三方服务商的套餐价格、流量额度、优惠码活动与节点可用性可能随时调整，下单前请务必以服务商结算页面实际显示为准。</p>
+      <ul>
+        <li>本站标注的“单节点最高规格”或“理论峰值速度”仅代表技术参数上限，不代表在所有地区、运营商及高峰时段均可达到同等速度。</li>
+        <li>本站部分品牌直达链接包含推广标识，但这不会改变我们对套餐限制、计费口径与风险的客观披露。</li>
+        <li>请勿一次性大额预付多年期订阅，建议优先小周期试用并做好备用规划。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc { background: var(--color-white); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .legal-doc h1 { font-family: var(--font-serif); color: var(--color-jade); margin: 0.4rem 0 1rem; }
+  .legal-doc p, .legal-doc li { color: var(--color-body); line-height: 1.8; }
+</style>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS, type Brand } from '../../data/brands';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+const { brand } = Astro.props as { brand: Brand };
+const allPlans = [...brand.monthlyPlans, ...brand.yearlyPlans, ...brand.oneTimePlans];
+// 第22章：内容价值不足的非重点品牌标准化资料页保持 noindex，重点品牌6篇独立评测允许正常索引
+const isThinProfile = !brand.isTopSix;
+---
+
+<BaseLayout
+  title={`${brand.name} 品牌档案与套餐参数｜翻墙宝`}
+  description={`${brand.name} 基础套餐价格、流量额度、优惠码与官网直达入口整理。`}
+  canonicalPath={`/brands/${brand.slug}/`}
+  noindex={isThinProfile}
+>
+  <section class="section-pad">
+    <div class="container-narrow">
+      <nav class="breadcrumb">
+        <a href="/">首页</a> / <a href="/brands/">全部品牌</a> / <span>{brand.name}</span>
+      </nav>
+
+      <div class="profile-card">
+        <div class="profile-head">
+          <div class="profile-id">
+            <img src={brand.logo} alt={brand.name} width="52" height="52" />
+            <div>
+              <span class="badge-gold">收录顺位 #{String(brand.rank).padStart(2, '0')}</span>
+              <h1 class="profile-h1">{brand.name}</h1>
+              <p class="profile-sub">{brand.shortTag}</p>
+            </div>
+          </div>
+          <div class="profile-btns">
+            {brand.reviewSlug && (
+              <a href={`/reviews/${brand.reviewSlug}/`} class="btn-outline">阅读深度评测</a>
+            )}
+            <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+              前往 {brand.name} 官网 →
+            </a>
+          </div>
+        </div>
+
+        <p class="profile-desc">{brand.description}</p>
+
+        <div class="profile-meta-grid">
+          <div><span>优惠码</span><strong>{brand.coupon || '暂无'}</strong></div>
+          <div><span>线路说明</span><strong>{brand.lineType || '未标注'}</strong></div>
+          <div><span>倍率规则</span><strong>{brand.multiplier || '未标注'}</strong></div>
+          <div><span>核查日期</span><strong>{brand.updatedAt}</strong></div>
+        </div>
+
+        {brand.couponNote && <p class="coupon-note">优惠说明：{brand.couponNote}</p>}
+
+        <h2>已收录套餐（按月付 → 年付 → 一次性排列）</h2>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>周期</th>
+                <th>套餐名称</th>
+                <th>价格</th>
+                <th>流量额度</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody class="tabular-nums">
+              {allPlans.map((p) => (
+                <tr>
+                  <td>{p.cycleLabel}</td>
+                  <td><strong>{p.name}</strong></td>
+                  <td>¥{p.price}</td>
+                  <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
+                  <td>{p.notes || '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pros-cons">
+          <div>
+            <h3>已知特点</h3>
+            <ul>{brand.advantages.map((a) => <li>{a}</li>)}</ul>
+          </div>
+          <div>
+            <h3>注意事项</h3>
+            <ul>{brand.limitations.map((l) => <li>{l}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .breadcrumb { font-size: 0.84rem; color: var(--color-muted); margin-bottom: 1.25rem; }
+  .breadcrumb a:hover { color: var(--color-jade); text-decoration: underline; }
+  .profile-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    display: grid;
+    gap: 1.5rem;
+  }
+  .profile-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .profile-id { display: flex; align-items: center; gap: 1rem; }
+  .profile-h1 { margin: 0.35rem 0 0.15rem; font-family: var(--font-serif); color: var(--color-jade); }
+  .profile-sub { margin: 0; font-size: 0.9rem; color: var(--color-muted); }
+  .profile-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .profile-desc { margin: 0; color: var(--color-body); }
+  .profile-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.85rem;
+    padding: 1rem;
+    background: var(--color-ivory);
+    border-radius: var(--radius-sm);
+  }
+  .profile-meta-grid span { display: block; font-size: 0.78rem; color: var(--color-muted); }
+  .coupon-note { margin: 0; font-size: 0.88rem; color: var(--color-body); }
+  h2 { margin: 0; font-family: var(--font-serif); font-size: 1.25rem; color: var(--color-jade); }
+  .pros-cons { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  .pros-cons h3 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--color-jade); }
+  .pros-cons ul { margin: 0; padding-left: 1.2rem; color: var(--color-body); font-size: 0.92rem; }
+  @media (min-width: 768px) {
+    .pros-cons { grid-template-columns: 1fr 1fr; }
+  }
+</style>

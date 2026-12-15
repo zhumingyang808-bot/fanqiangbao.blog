@@ -1,0 +1,158 @@
+---
+import { CLIENTS } from '../../data/clients';
+---
+
+<section class="software-section section-pad" aria-labelledby="software-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Client App Shelf</span>
+        <h2 id="software-title" class="section-title">热门翻墙软件与网络内核</h2>
+        <p class="section-subtitle">
+          清晰区分桌面客户端、移动端客户端与底层网络内核，所有下载入口优先指向官方仓库或应用商店。
+        </p>
+      </div>
+      <a href="/software/" class="btn-secondary-link">进入翻墙软件中心 →</a>
+    </div>
+
+    <div class="software-grid">
+      {CLIENTS.map((client) => (
+        <article class="software-card">
+          <div class="software-top">
+            <span class={`kind-pill ${client.kind === '网络内核' ? 'is-core' : ''}`}>{client.kind}</span>
+            <span class="diff-label">{client.difficulty}</span>
+          </div>
+          <h3 class="software-name">{client.name}</h3>
+          <p class="software-platforms">{client.platforms.join(' · ')}</p>
+          <p class="software-role">{client.role}</p>
+          <p class="software-compat">{client.compatibility}</p>
+          <div class="software-footer">
+            <a href={client.guideHref} class="software-guide-link">阅读指南 →</a>
+            <a href={client.officialUrl} target="_blank" rel="noopener noreferrer" class="software-official-link">
+              {client.officialChannel} ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .software-section {
+    background-color: var(--color-ivory);
+  }
+
+  .software-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .software-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.35rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .software-card:hover {
+    border-color: var(--color-champagne);
+    box-shadow: var(--shadow-card);
+  }
+
+  .software-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .kind-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 4px;
+    background-color: #EBF2F0;
+    color: var(--color-jade);
+  }
+
+  .kind-pill.is-core {
+    background-color: #F6EFE2;
+    color: #8A6530;
+  }
+
+  .diff-label {
+    font-size: 0.76rem;
+    color: var(--color-muted);
+  }
+
+  .software-name {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--color-jade);
+  }
+
+  .software-platforms {
+    margin: 0 0 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-champagne);
+  }
+
+  .software-role {
+    margin: 0 0 0.45rem;
+    font-size: 0.9rem;
+    color: var(--color-graphite);
+    font-weight: 500;
+  }
+
+  .software-compat {
+    margin: 0 0 1rem;
+    font-size: 0.84rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+
+  .software-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-divider);
+    font-size: 0.82rem;
+  }
+
+  .software-guide-link {
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .software-official-link {
+    color: var(--color-muted);
+  }
+
+  .software-official-link:hover {
+    color: var(--color-jade);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 640px) {
+    .software-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .software-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>

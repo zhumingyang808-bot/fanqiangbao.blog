@@ -1,0 +1,108 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/home/HeroSection.astro';
+import DeviceSection from '../components/home/DeviceSection.astro';
+import StarterRoute from '../components/home/StarterRoute.astro';
+import FeaturedKuaili from '../components/home/FeaturedKuaili.astro';
+import TicketRanking from '../components/home/TicketRanking.astro';
+import TopSixPassport from '../components/home/TopSixPassport.astro';
+import SoftwareShelf from '../components/home/SoftwareShelf.astro';
+import ScenarioGrid from '../components/home/ScenarioGrid.astro';
+import PlanCompareWidget from '../components/home/PlanCompareWidget.astro';
+import WorldNetworkMap from '../components/home/WorldNetworkMap.astro';
+import AiStreamingFeature from '../components/home/AiStreamingFeature.astro';
+import ToolboxShowcase from '../components/home/ToolboxShowcase.astro';
+import FeaturedArticles, { type ArticlePreview } from '../components/home/FeaturedArticles.astro';
+import FaqAccordion from '../components/home/FaqAccordion.astro';
+import { SITE } from '../data/site';
+import { TOP_TEN_BRANDS } from '../data/brands';
+import { HOME_FAQS } from '../data/faq';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const reviews = await getCollection('reviews');
+
+const allPreviews: ArticlePreview[] = [
+  ...guides.map((g) => ({
+    title: g.data.title,
+    description: g.data.description,
+    href: `/guides/${g.id}/`,
+    categoryLabel: g.data.categoryLabel,
+    updatedAt: g.data.updatedAt,
+    readingTime: g.data.readingTime,
+  })),
+  ...reviews.map((r) => ({
+    title: r.data.title,
+    description: r.data.description,
+    href: `/reviews/${r.id}/`,
+    categoryLabel: r.data.categoryLabel,
+    updatedAt: r.data.updatedAt,
+    readingTime: r.data.readingTime,
+  })),
+];
+
+const fallbackLead: ArticlePreview = {
+  title: '2026–2027翻墙软件推荐：手机、电脑、VPN与机场选购指南',
+  description: '从设备兼容性、预算层级、套餐周期与基础网络原理出发，梳理手机与电脑端选购路径。',
+  href: '/guides/2026-fanqiang-software-guide/',
+  categoryLabel: '核心选购',
+  updatedAt: '2026-12-15',
+  readingTime: '12 分钟',
+};
+
+const leadArticle =
+  allPreviews.find((a) => a.href.includes('2026-fanqiang-software-guide')) || allPreviews[0] || fallbackLead;
+const listArticles = allPreviews.filter((a) => a.href !== leadArticle.href).slice(0, 4);
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '2026 机场推荐排行榜',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: TOP_TEN_BRANDS.length,
+  itemListElement: TOP_TEN_BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: b.reviewSlug
+      ? `https://fanqiangbao.blog/reviews/${b.reviewSlug}/`
+      : `https://fanqiangbao.blog/brands/${b.slug}/`,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={SITE.seoTitle}
+  description={SITE.seoDescription}
+  canonicalPath="/"
+  ogImage="/images/og-home.webp"
+  jsonLd={[itemListSchema, faqSchema]}
+>
+  <HeroSection />
+  <DeviceSection />
+  <StarterRoute />
+  <FeaturedKuaili />
+  <TicketRanking />
+  <TopSixPassport />
+  <SoftwareShelf />
+  <ScenarioGrid />
+  <PlanCompareWidget />
+  <WorldNetworkMap />
+  <AiStreamingFeature />
+  <ToolboxShowcase />
+  <FeaturedArticles lead={leadArticle} list={listArticles} />
+  <FaqAccordion />
+</BaseLayout>

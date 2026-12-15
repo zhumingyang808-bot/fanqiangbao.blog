@@ -1,0 +1,235 @@
+---
+import { TOP_TEN_BRANDS } from '../../data/brands';
+---
+
+<section class="ranking-section section-pad" aria-labelledby="ranking-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Boarding Pass Index</span>
+        <h2 id="ranking-title" class="section-title">2026 机场推荐排行榜</h2>
+        <p class="section-subtitle">
+          按本站编辑推荐顺序展示前 10 家品牌基础套餐、流量配额与入口链接，供选购对照。
+        </p>
+      </div>
+      <a href="/ranking/" class="btn-secondary-link">查看完整榜单与筛选 →</a>
+    </div>
+
+    <div class="ticket-list">
+      {TOP_TEN_BRANDS.map((brand) => {
+        const entryPlan = brand.monthlyPlans[0] || brand.yearlyPlans[0] || brand.oneTimePlans[0];
+        const tierClass =
+          brand.rank === 1 ? 'tier-gold' : brand.rank === 2 ? 'tier-titanium' : brand.rank === 3 ? 'tier-jade' : '';
+        return (
+          <article class={`ticket-row ${tierClass}`}>
+            <div class="ticket-left">
+              <span class="ticket-rank tabular-nums">#{String(brand.rank).padStart(2, '0')}</span>
+              <img src={brand.logo} alt={brand.name} width="40" height="40" class="ticket-logo" loading="lazy" />
+              <div>
+                <h3 class="ticket-name">{brand.name}</h3>
+                <p class="ticket-tag">{brand.shortTag}</p>
+              </div>
+            </div>
+
+            <div class="ticket-divider" aria-hidden="true"></div>
+
+            <div class="ticket-mid tabular-nums">
+              <div class="ticket-metric">
+                <span class="metric-label">入门价格</span>
+                <strong class="metric-val">
+                  {entryPlan ? `¥${entryPlan.price}/${entryPlan.cycleLabel}` : '待核对'}
+                </strong>
+              </div>
+              <div class="ticket-metric">
+                <span class="metric-label">套餐流量</span>
+                <strong class="metric-val">
+                  {entryPlan?.trafficGb ? `${entryPlan.trafficGb} GB` : '以官网为准'}
+                </strong>
+              </div>
+              <div class="ticket-metric">
+                <span class="metric-label">线路 / 倍率</span>
+                <strong class="metric-val">{brand.lineType || brand.multiplier || '标准节点'}</strong>
+              </div>
+              <div class="ticket-metric">
+                <span class="metric-label">适用场景</span>
+                <strong class="metric-val">{brand.suitableFor[0] || '日常浏览'}</strong>
+              </div>
+            </div>
+
+            <div class="ticket-right">
+              <a
+                href={brand.reviewSlug ? `/reviews/${brand.reviewSlug}/` : `/brands/${brand.slug}/`}
+                class="btn-outline"
+              >
+                {brand.reviewSlug ? '详细评测' : '品牌档案'}
+              </a>
+              <a
+                href={brand.registerUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                class="btn-primary"
+              >
+                官网入口 →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ranking-section {
+    background-color: var(--color-ivory);
+  }
+
+  .ticket-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .ticket-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-left: 4px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .ticket-row:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+    border-color: var(--color-brass-light);
+  }
+
+  .ticket-row.tier-gold {
+    border-left-color: var(--color-champagne);
+    background: linear-gradient(90deg, #FCF8F0 0%, #FFFFFF 28%);
+  }
+
+  .ticket-row.tier-titanium {
+    border-left-color: #7D8986;
+    background: linear-gradient(90deg, #F6F8F7 0%, #FFFFFF 28%);
+  }
+
+  .ticket-row.tier-jade {
+    border-left-color: #3E726E;
+    background: linear-gradient(90deg, #F2F7F6 0%, #FFFFFF 28%);
+  }
+
+  .ticket-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .ticket-rank {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-jade);
+    min-width: 2.25rem;
+  }
+
+  .tier-gold .ticket-rank {
+    color: #9A7136;
+  }
+
+  .ticket-logo {
+    flex-shrink: 0;
+  }
+
+  .ticket-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--color-jade);
+  }
+
+  .ticket-tag {
+    margin: 0.15rem 0 0;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+
+  .ticket-divider {
+    border-top: 1px dashed var(--color-divider);
+  }
+
+  .ticket-mid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1rem;
+  }
+
+  .metric-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+
+  .metric-val {
+    font-size: 0.92rem;
+    color: var(--color-graphite);
+  }
+
+  .ticket-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .ticket-right a {
+    flex: 1;
+    min-width: 112px;
+  }
+
+  @media (min-width: 1024px) {
+    .ticket-row {
+      grid-template-columns: 1.25fr auto 1.7fr auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.15rem 1.5rem;
+    }
+    .ticket-divider {
+      position: relative;
+      width: 1px;
+      height: 54px;
+      border-top: none;
+      border-left: 1.5px dashed var(--color-brass-light);
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      left: -8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--color-ivory);
+      border: 1px solid var(--color-divider);
+    }
+    .ticket-divider::before {
+      top: -22px;
+    }
+    .ticket-divider::after {
+      bottom: -22px;
+    }
+    .ticket-mid {
+      grid-template-columns: repeat(4, minmax(90px, 1fr));
+    }
+    .ticket-right {
+      flex-wrap: nowrap;
+    }
+    .ticket-right a {
+      flex: initial;
+      white-space: nowrap;
+    }
+  }
+</style>

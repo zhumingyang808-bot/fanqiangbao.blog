@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTENT_CENTERS } from '../../data/categories';
+import { BRANDS } from '../../data/brands';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides');
+const reviews = await getCollection('reviews');
+---
+
+<BaseLayout title="网站地图｜翻墙宝" description="翻墙宝全站内容中心、专题文章、品牌评测与政策页面完整目录索引。" canonicalPath="/sitemap/">
+  <section class="section-pad">
+    <div class="container">
+      <span class="section-kicker">HTML Sitemap</span>
+      <h1 class="page-h1">翻墙宝网站地图</h1>
+
+      <div class="sm-grid">
+        <div class="sm-box">
+          <h2>八大内容中心</h2>
+          <ul>
+            {CONTENT_CENTERS.map((c) => (
+              <li><a href={c.href}>{c.name}</a></li>
+            ))}
+            <li><a href="/guides/">全部专题目录</a></li>
+            <li><a href="/brands/">全部品牌档案</a></li>
+            <li><a href="/ai-streaming/">AI 与海外影音</a></li>
+            <li><a href="/risk/">风险指南</a></li>
+          </ul>
+        </div>
+
+        <div class="sm-box">
+          <h2>六大重点品牌评测</h2>
+          <ul>
+            {reviews.map((r) => (
+              <li><a href={`/reviews/${r.id}/`}>{r.data.title}</a></li>
+            ))}
+          </ul>
+          <h3 style="margin-top: 1.5rem;">其余品牌档案</h3>
+          <ul>
+            {BRANDS.filter((b) => !b.isTopSix).map((b) => (
+              <li><a href={`/brands/${b.slug}/`}>{b.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sm-box">
+          <h2>专题与知识文章（{guides.length} 篇）</h2>
+          <ul>
+            {guides.map((g) => (
+              <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { margin: 0.4rem 0 1.5rem; font-family: var(--font-serif); color: var(--color-jade); }
+  .sm-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+  .sm-box { background: var(--color-white); padding: 1.5rem; border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .sm-box h2, .sm-box h3 { margin: 0 0 0.85rem; font-family: var(--font-serif); color: var(--color-jade); }
+  .sm-box ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; font-size: 0.92rem; }
+  .sm-box a { color: var(--color-body); }
+  .sm-box a:hover { color: var(--color-jade); text-decoration: underline; }
+  @media (min-width: 900px) { .sm-grid { grid-template-columns: 0.8fr 1fr 1.2fr; } }
+</style>

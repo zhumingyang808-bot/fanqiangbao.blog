@@ -1,0 +1,182 @@
+---
+export interface ArticlePreview {
+  title: string;
+  description: string;
+  href: string;
+  categoryLabel: string;
+  updatedAt: string;
+  readingTime: string;
+}
+
+interface Props {
+  lead: ArticlePreview;
+  list: ArticlePreview[];
+}
+
+const { lead, list } = Astro.props;
+---
+
+<section class="articles-section section-pad" aria-labelledby="articles-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Editorial Picks</span>
+        <h2 id="articles-title" class="section-title">精选专题与深度文章</h2>
+        <p class="section-subtitle">覆盖设备选购、品牌拆解、费用对比、协议原理与常见故障排查。</p>
+      </div>
+      <a href="/guides/" class="btn-secondary-link">浏览全部 36 篇文章 →</a>
+    </div>
+
+    <div class="magazine-grid">
+      <a href={lead.href} class="lead-article-card">
+        <div class="lead-cover-art" aria-hidden="true">
+          <svg viewBox="0 0 640 300" fill="none" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="300" fill="#073F3B"/>
+            <circle cx="520" cy="150" r="140" stroke="#BD955B" stroke-opacity="0.25" stroke-width="1.5"/>
+            <path d="M60 240 Q240 110 420 175 T600 85" stroke="#DCC39A" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="0.65"/>
+            <text x="36" y="64" fill="#DCC39A" font-family="'Noto Serif SC',serif" font-size="22" font-weight="700">年度封面专题</text>
+          </svg>
+        </div>
+        <div class="lead-article-body">
+          <span class="badge-gold">{lead.categoryLabel}</span>
+          <h3 class="lead-article-title">{lead.title}</h3>
+          <p class="lead-article-desc">{lead.description}</p>
+          <div class="article-meta-row">
+            <span>更新：{lead.updatedAt}</span>
+            <span>阅读约 {lead.readingTime}</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="editorial-list">
+        {list.map((item) => (
+          <a href={item.href} class="editorial-list-item">
+            <div class="list-item-top">
+              <span class="badge-jade">{item.categoryLabel}</span>
+              <span class="list-item-meta">{item.updatedAt} · {item.readingTime}</span>
+            </div>
+            <h3 class="list-item-title">{item.title}</h3>
+            <p class="list-item-desc">{item.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .articles-section {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .magazine-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .lead-article-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-brass-light);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: box-shadow var(--transition-fast);
+  }
+
+  .lead-article-card:hover {
+    box-shadow: var(--shadow-card);
+  }
+
+  .lead-cover-art svg {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 7.5;
+  }
+
+  .lead-article-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+  }
+
+  .lead-article-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    line-height: 1.35;
+    color: var(--color-jade);
+  }
+
+  .lead-article-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--color-body);
+    flex: 1;
+  }
+
+  .article-meta-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-divider);
+  }
+
+  .editorial-list {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .editorial-list-item {
+    display: block;
+    padding: 1.15rem 1.25rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast);
+  }
+
+  .editorial-list-item:hover {
+    border-color: var(--color-champagne);
+  }
+
+  .list-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .list-item-meta {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+
+  .list-item-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--color-jade);
+  }
+
+  .list-item-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--color-body);
+    line-height: 1.55;
+  }
+
+  @media (min-width: 1024px) {
+    .magazine-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

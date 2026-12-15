@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiStreamingFeature from '../../components/home/AiStreamingFeature.astro';
+---
+
+<BaseLayout
+  title="AI 工具与海外影音网络专题｜翻墙宝"
+  description="ChatGPT、Gemini、Claude 网络访问条件说明，以及 YouTube 4K、Netflix 高清视频带宽与月流量消耗对照。"
+  canonicalPath="/ai-streaming/"
+>
+  <section class="sub-hero">
+    <div class="container">
+      <span class="section-kicker">AI & Streaming</span>
+      <h1 class="page-h1">AI 工具与海外影音网络专题</h1>
+      <p class="page-lead">区分 AI 生产力工具与高清流媒体对带宽、流量额度及出口地区的不同要求。</p>
+    </div>
+  </section>
+  <AiStreamingFeature />
+</BaseLayout>
+
+<style>
+  .sub-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 { margin: 0.4rem 0 0.6rem; font-family: var(--font-serif); color: var(--color-jade); }
+  .page-lead { margin: 0; color: var(--color-body); }
+</style>

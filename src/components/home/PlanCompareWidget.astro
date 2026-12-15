@@ -1,0 +1,326 @@
+---
+import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans';
+import { BRANDS } from '../../data/brands';
+
+const topMonthly = MONTHLY_PLANS.slice(0, 10);
+const topYearly = YEARLY_PLANS;
+const topOnetime = ONETIME_PLANS;
+---
+
+<section class="compare-section section-pad" aria-labelledby="compare-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Plan Ledger</span>
+        <h2 id="compare-title" class="section-title">套餐价格比较</h2>
+        <p class="section-subtitle">
+          切换月付、年付或一次性流量周期，按统一口径核对首次付款、折算月均与参考每 GB 成本。
+        </p>
+      </div>
+      <a href="/compare/" class="btn-secondary-link">查看全部 30 家品牌套餐 →</a>
+    </div>
+
+    <div class="cycle-tabs" role="tablist" aria-label="付款周期筛选">
+      <button type="button" class="cycle-tab is-active" role="tab" aria-selected="true" data-cycle-tab="monthly">
+        月付套餐 ({topMonthly.length}+)
+      </button>
+      <button type="button" class="cycle-tab" role="tab" aria-selected="false" data-cycle-tab="yearly">
+        年付套餐 ({topYearly.length})
+      </button>
+      <button type="button" class="cycle-tab" role="tab" aria-selected="false" data-cycle-tab="onetime">
+        一次性流量 ({topOnetime.length})
+      </button>
+    </div>
+
+    <div class="table-scroll" data-cycle-panel="monthly">
+      <table>
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>首次付款</th>
+            <th>折算月均</th>
+            <th>流量额度</th>
+            <th>刷新周期</th>
+            <th>参考每 GB</th>
+          </tr>
+        </thead>
+        <tbody class="tabular-nums">
+          {topMonthly.map((p) => (
+            <tr>
+              <td><strong>{p.brandName}</strong></td>
+              <td>{p.name}</td>
+              <td>¥{p.price}/月</td>
+              <td>¥{p.monthlyEquivalent ?? p.price}/月</td>
+              <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
+              <td>{p.resetDays ? `每 ${p.resetDays} 天` : '—'}</td>
+              <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll" data-cycle-panel="yearly" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>首次付款</th>
+            <th>折算月均</th>
+            <th>每月流量</th>
+            <th>刷新周期</th>
+            <th>参考每 GB</th>
+          </tr>
+        </thead>
+        <tbody class="tabular-nums">
+          {topYearly.map((p) => (
+            <tr>
+              <td><strong>{p.brandName}</strong></td>
+              <td>{p.name}</td>
+              <td>¥{p.price}/年</td>
+              <td>约 ¥{p.monthlyEquivalent?.toFixed(2)}/月</td>
+              <td>{p.trafficGb ? `${p.trafficGb} GB/月` : '以官网为准'}</td>
+              <td>{p.resetDays ? `每 ${p.resetDays} 天` : '—'}</td>
+              <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-scroll" data-cycle-panel="onetime" hidden>
+      <table>
+        <thead>
+          <tr>
+            <th>品牌</th>
+            <th>套餐名称</th>
+            <th>购买价格</th>
+            <th>流量总额</th>
+            <th>使用期限</th>
+            <th>重置机制</th>
+            <th>参考每 GB</th>
+          </tr>
+        </thead>
+        <tbody class="tabular-nums">
+          {topOnetime.map((p) => (
+            <tr>
+              <td><strong>{p.brandName}</strong></td>
+              <td>{p.name}</td>
+              <td>¥{p.price}</td>
+              <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
+              <td>{p.isUnlimitedTime ? '不限时' : '以结算页为准'}</td>
+              <td>{p.hasReset === false ? '不按月重置' : p.hasReset === true ? '支持付费重置' : '以官网为准'}</td>
+              <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quick-compare-box">
+      <div class="quick-compare-head">
+        <h3>自由对比 2–4 家品牌</h3>
+        <span class="quick-hint">勾选或切换品牌，即时并排核对入门价格、流量、优惠码与限制</span>
+      </div>
+      <div class="quick-select-row">
+        {[0, 1, 2].map((slotIdx) => (
+          <label class="quick-select-label">
+            <span>对比栏 {slotIdx + 1}</span>
+            <select class="quick-brand-select" data-slot={slotIdx}>
+              {BRANDS.map((b, bIdx) => (
+                <option value={b.id} selected={bIdx === slotIdx}>
+                  TOP {String(b.rank).padStart(2, '0')} · {b.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      <div class="table-scroll">
+        <table id="home-quick-compare-table">
+          <thead>
+            <tr>
+              <th>对比项目</th>
+              <th data-col="0">快狸</th>
+              <th data-col="1">极连云</th>
+              <th data-col="2">光年梯</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums" id="home-quick-compare-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .compare-section {
+    background-color: var(--color-white);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .cycle-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .cycle-tab {
+    min-height: 44px;
+    padding: 0.55rem 1.15rem;
+    border: 1px solid var(--color-divider);
+    border-radius: 999px;
+    background-color: var(--color-ivory);
+    color: var(--color-body);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+  }
+
+  .cycle-tab.is-active {
+    background-color: var(--color-jade);
+    border-color: var(--color-jade);
+    color: var(--color-white);
+  }
+
+  .quick-compare-box {
+    margin-top: 2.25rem;
+    padding: 1.5rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .quick-compare-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .quick-compare-head h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-jade);
+  }
+
+  .quick-hint {
+    font-size: 0.84rem;
+    color: var(--color-muted);
+  }
+
+  .quick-select-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .quick-select-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  .quick-brand-select {
+    min-height: 44px;
+    padding: 0.45rem 0.75rem;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-white);
+    color: var(--color-jade);
+    font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .quick-select-row {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>
+
+<script define:vars={{ brandsJson: JSON.stringify(BRANDS) }}>
+  const brands = JSON.parse(brandsJson);
+  const tabs = document.querySelectorAll('[data-cycle-tab]');
+  const panels = document.querySelectorAll('[data-cycle-panel]');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-cycle-tab');
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('is-active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p) => {
+        p.hidden = p.getAttribute('data-cycle-panel') !== target;
+      });
+    });
+  });
+
+  const selects = document.querySelectorAll('.quick-brand-select');
+  const tbody = document.getElementById('home-quick-compare-body');
+  const table = document.getElementById('home-quick-compare-table');
+
+  function renderQuickCompare() {
+    if (!tbody || !table) return;
+    const chosen = Array.from(selects).map((sel) => {
+      const id = sel.value;
+      return brands.find((b) => b.id === id) || brands[0];
+    });
+
+    chosen.forEach((b, idx) => {
+      const th = table.querySelector(`th[data-col="${idx}"]`);
+      if (th) th.textContent = b.name;
+    });
+
+    const getEntry = (b) => b.monthlyPlans[0] || b.yearlyPlans[0] || b.oneTimePlans[0];
+    const rows = [
+      {
+        label: '编辑顺序',
+        vals: chosen.map((b) => `TOP ${String(b.rank).padStart(2, '0')}`),
+      },
+      {
+        label: '入门方案',
+        vals: chosen.map((b) => {
+          const e = getEntry(b);
+          return e ? `${e.name}（¥${e.price}/${e.cycleLabel}）` : '以官网为准';
+        }),
+      },
+      {
+        label: '流量额度',
+        vals: chosen.map((b) => {
+          const e = getEntry(b);
+          return e && e.trafficGb ? `${e.trafficGb} GB` : '以官网为准';
+        }),
+      },
+      {
+        label: '线路 / 倍率',
+        vals: chosen.map((b) => `${b.lineType || '未标注'} / ${b.multiplier || '未标注'}`),
+      },
+      {
+        label: '优惠码',
+        vals: chosen.map((b) => b.coupon || '暂无'),
+      },
+    ];
+
+    tbody.innerHTML = rows
+      .map(
+        (r) =>
+          `<tr><td><strong>${r.label}</strong></td>${r.vals.map((v) => `<td>${v}</td>`).join('')}</tr>`
+      )
+      .join('');
+  }
+
+  selects.forEach((s) => s.addEventListener('change', renderQuickCompare));
+  renderQuickCompare();
+</script>

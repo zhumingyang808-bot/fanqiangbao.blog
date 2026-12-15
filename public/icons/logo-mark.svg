@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="11" fill="#073F3B"/>
+  <rect x="2" y="2" width="44" height="44" rx="9.5" stroke="#BD955B" stroke-width="1.2" stroke-opacity="0.55"/>
+  <!-- 打开的宝匣箱盖 -->
+  <path d="M10 17L15 10.5H33L38 17H10Z" fill="#042E2D" stroke="#BD955B" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- 宝匣内部金色微光 -->
+  <path d="M12.5 17H35.5L33.5 21H14.5L12.5 17Z" fill="#DCC39A"/>
+  <!-- 指南针星芒 -->
+  <path d="M24 12.5L25.4 16.6L29.5 18L25.4 19.4L24 23.5L22.6 19.4L18.5 18L22.6 16.6L24 12.5Z" fill="#073F3B" stroke="#BD955B" stroke-width="1"/>
+  <!-- 宝匣箱体 -->
+  <rect x="10" y="21" width="28" height="16.5" rx="2.5" fill="#073F3B" stroke="#BD955B" stroke-width="1.6"/>
+  <!-- 金属锁扣与纬度弧线 -->
+  <path d="M10 26.5H38" stroke="#BD955B" stroke-width="1.2" stroke-opacity="0.8"/>
+  <rect x="21.5" y="24" width="5" height="5.5" rx="1" fill="#BD955B"/>
+  <circle cx="24" cy="26.5" r="1" fill="#042E2D"/>
+</svg>

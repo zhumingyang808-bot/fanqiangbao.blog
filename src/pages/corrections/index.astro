@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="信息纠错｜翻墙宝" description="如发现套餐价格、优惠码或客户端版本信息过时，可在此了解翻墙宝的核查与更正机制。" canonicalPath="/corrections/">
+  <section class="section-pad">
+    <div class="container-narrow legal-doc">
+      <span class="section-kicker">Corrections</span>
+      <h1>信息纠错与核查机制</h1>
+      <p>由于机场套餐价格、优惠码规则及客户端版本迭代较快，翻墙宝会定期核对已收录信息并标注最近核查日期。</p>
+      <h2>常见需要修订的情况</h2>
+      <ul>
+        <li>某品牌套餐价格、月度流量或倍率规则发生调整。</li>
+        <li>优惠码失效或适用套餐范围变更。</li>
+        <li>客户端开源仓库迁移、名称变更或停止维护。</li>
+      </ul>
+      <p>每项数据修订后，我们将同步更新首页榜单、套餐对比表、品牌评测及页面最近更新日期，确保全站口径一致。</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc { background: var(--color-white); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .legal-doc h1 { font-family: var(--font-serif); color: var(--color-jade); margin: 0.4rem 0 1rem; }
+  .legal-doc h2 { font-family: var(--font-serif); color: var(--color-jade); margin: 1.5rem 0 0.65rem; font-size: 1.25rem; }
+  .legal-doc p, .legal-doc li { color: var(--color-body); line-height: 1.8; }
+</style>

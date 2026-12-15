@@ -1,0 +1,109 @@
+---
+import { HOME_FAQS } from '../../data/faq';
+---
+
+<section id="faq" class="faq-section section-pad" aria-labelledby="faq-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Frequently Asked Questions</span>
+        <h2 id="faq-title" class="section-title">新手常见问题</h2>
+        <p class="section-subtitle">精选购买与使用前最高频的 12 个基础疑问，点击展开简明回答与对应专题入口。</p>
+      </div>
+    </div>
+
+    <div class="faq-grid">
+      {HOME_FAQS.map((item, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary class="faq-summary">
+            <span class="faq-q">{item.question}</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-answer">
+            <p>{item.answer}</p>
+            <a href={item.href} class="faq-link">{item.linkLabel} →</a>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-section {
+    background-color: var(--color-ivory);
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .faq-item {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    padding: 0 1.25rem;
+    transition: border-color var(--transition-fast);
+  }
+
+  .faq-item[open] {
+    border-color: var(--color-champagne);
+  }
+
+  .faq-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 56px;
+    padding-block: 0.9rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-plus {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--color-champagne);
+    transition: transform var(--transition-fast);
+    flex-shrink: 0;
+  }
+
+  .faq-item[open] .faq-plus {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding-bottom: 1.15rem;
+    border-top: 1px solid var(--color-divider);
+    padding-top: 0.85rem;
+    font-size: 0.92rem;
+    color: var(--color-body);
+  }
+
+  .faq-answer p {
+    margin: 0 0 0.65rem;
+  }
+
+  .faq-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-jade);
+    border-bottom: 1px solid var(--color-brass-light);
+  }
+
+  @media (min-width: 900px) {
+    .faq-grid {
+      grid-template-columns: repeat(2, 1fr);
+      align-items: start;
+    }
+  }
+</style>

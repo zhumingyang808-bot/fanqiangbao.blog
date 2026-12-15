@@ -1,0 +1,115 @@
+<section class="ai-stream-section section-pad" aria-labelledby="ai-stream-title">
+  <div class="container">
+    <div class="editorial-spread">
+      <div class="spread-cover">
+        <span class="spread-badge">SPECIAL FEATURE · 专题策划</span>
+        <h2 id="ai-stream-title" class="spread-title">AI 工具与海外影音网络条件对照</h2>
+        <p class="spread-lead">
+          ChatGPT、Gemini、Claude 与 YouTube、Netflix 对网络的核心要求完全不同：AI 工具看重地区合规与会话连续，高清视频则直接消耗大额流量与持续带宽。
+        </p>
+        <div class="spread-links">
+          <a href="/guides/ai-tools-network-requirements/" class="btn-primary">AI 工具网络指南 →</a>
+          <a href="/guides/youtube-netflix-bandwidth-traffic/" class="btn-outline">4K 影音流量估算</a>
+        </div>
+      </div>
+
+      <div class="spread-table-col">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>使用需求</th>
+                <th>建议带宽</th>
+                <th>小时流量参考</th>
+                <th>关键注意点</th>
+              </tr>
+            </thead>
+            <tbody class="tabular-nums">
+              <tr>
+                <td><strong>AI 文本对话</strong></td>
+                <td>5–10 Mbps</td>
+                <td>约 20–50 MB/小时</td>
+                <td>避开不支持服务地区，保持出口 IP 稳定</td>
+              </tr>
+              <tr>
+                <td><strong>在线视频会议</strong></td>
+                <td>10–25 Mbps</td>
+                <td>约 0.8–1.5 GB/小时</td>
+                <td>重视低抖动与低丢包，优先近邻地区节点</td>
+              </tr>
+              <tr>
+                <td><strong>1080p 高清影音</strong></td>
+                <td>15–25 Mbps</td>
+                <td>约 1.5–3.0 GB/小时</td>
+                <td>留意流媒体节点是否按 1 倍或高倍率计费</td>
+              </tr>
+              <tr>
+                <td><strong>4K 超清影音</strong></td>
+                <td>35–50 Mbps+</td>
+                <td>约 7.0–12.0 GB/小时</td>
+                <td>建议 200GB–300GB 以上月付或大流量套餐</td>
+              </tr>
+              <tr>
+                <td><strong>日常跨境办公</strong></td>
+                <td>10–30 Mbps</td>
+                <td>约 0.2–0.6 GB/小时</td>
+                <td>同步网盘或大文件传输时注意峰值消耗</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ai-stream-section {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .editorial-spread {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .spread-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--color-champagne);
+    margin-bottom: 0.75rem;
+  }
+
+  .spread-title {
+    margin: 0 0 1rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-section-h2);
+    line-height: 1.25;
+    color: var(--color-jade);
+  }
+
+  .spread-lead {
+    margin: 0 0 1.5rem;
+    color: var(--color-body);
+    font-size: 0.96rem;
+  }
+
+  .spread-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .editorial-spread {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

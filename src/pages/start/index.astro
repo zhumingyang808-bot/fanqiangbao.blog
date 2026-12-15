@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { HOME_FAQS } from '../../data/faq';
+import { BRANDS } from '../../data/brands';
+
+const kuaili = BRANDS[0];
+const routeSteps = [
+  {
+    step: 'STAGE 01',
+    title: '分清软件、内核与机场服务',
+    desc: '客户端（如 Clash Verge Rev、Shadowrocket）负责本地转发，机场提供节点订阅，传统 VPN 则将两者打包。',
+    links: [
+      { label: 'VPN和机场有什么区别？', href: '/guides/vpn-vs-airport-beginners/' },
+      { label: 'sing-box与Mihomo有什么区别？', href: '/guides/sing-box-vs-mihomo/' },
+    ],
+  },
+  {
+    step: 'STAGE 02',
+    title: '按你的手机或电脑确定客户端',
+    desc: 'Windows 与 macOS 优先查看开源桌面客户端，iPhone 需了解非国区 App Store 条件，Android 留意后台权限。',
+    links: [
+      { label: '苹果手机翻墙软件指南', href: '/guides/iphone-proxy-clients/' },
+      { label: 'Windows电脑客户端对比', href: '/guides/windows-proxy-clients/' },
+    ],
+  },
+  {
+    step: 'STAGE 03',
+    title: '估算月度流量与合理预算',
+    desc: '日常浏览与 AI 对话每月 50–100GB 即可；经常看 4K 视频再考虑 150GB–300GB，首次购买建议优先月付。',
+    links: [
+      { label: '100GB流量一个月够用吗？', href: '/guides/100gb-traffic-enough/' },
+      { label: '为什么不建议盲目买多年套餐？', href: '/guides/why-avoid-multi-year-plans/' },
+    ],
+  },
+  {
+    step: 'STAGE 04',
+    title: '购买前核对关键限制与风险',
+    desc: '确认设备同时在线上限、节点倍率、退款条款，并妥善保管个人订阅链接，不随意转发他人。',
+    links: [
+      { label: '第一次买机场注意的12个问题', href: '/guides/first-time-airport-checklist/' },
+      { label: '订阅链接泄露怎么办？', href: '/guides/subscription-leak-protection/' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="新手入门中心｜翻墙宝"
+  description="按旅行路线四步完成从概念认知、设备客户端选择、套餐预算核算到安全使用的全部准备。"
+  canonicalPath="/start/"
+>
+  <section class="start-hero">
+    <div class="container-narrow">
+      <span class="section-kicker">Starter Route · 01</span>
+      <h1 class="page-h1">新手入门中心：四步走通第一次配置</h1>
+      <p class="page-lead">
+        如果你是第一次接触机场订阅或代理客户端，不用急着研究复杂协议，顺着下方路线依次核对即可避开大多数弯路。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container-narrow route-timeline">
+      {routeSteps.map((item) => (
+        <article class="timeline-card">
+          <div class="timeline-marker">{item.step}</div>
+          <div class="timeline-content">
+            <h2>{item.title}</h2>
+            <p>{item.desc}</p>
+            <div class="timeline-links">
+              {item.links.map((l) => (
+                <a href={l.href} class="btn-outline">{l.label} →</a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad start-pick-band">
+    <div class="container-narrow">
+      <div class="pick-box">
+        <div>
+          <span class="badge-gold">新手参考入口</span>
+          <h2>不知道先看哪家？从 TOP 01 {kuaili.name} 开始对照</h2>
+          <p>提供 ¥15/月 66GB 轻量月狸入门套餐与 ¥99 一次性不限时方案，方便先用小预算验证本地网络。</p>
+        </div>
+        <div class="pick-actions">
+          <a href="/reviews/kuaili-review/" class="btn-primary">阅读快狸深度评测 →</a>
+          <a href="/tools/#traffic-estimator" class="btn-outline">先估算我的月流量</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section-pad">
+    <div class="container-narrow">
+      <h2 class="section-title">新手高频问题汇总</h2>
+      <div class="faq-stack">
+        {HOME_FAQS.map((f) => (
+          <details class="faq-row">
+            <summary>{f.question}</summary>
+            <p>{f.answer}</p>
+            <a href={f.href}>{f.linkLabel} →</a>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .start-hero {
+    background: linear-gradient(180deg, var(--color-warm-beige) 0%, var(--color-ivory) 100%);
+    padding-block: clamp(2.5rem, 4vw, 3.75rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.75rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0;
+    max-width: 44rem;
+    color: var(--color-body);
+  }
+  .route-timeline {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .timeline-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-left: 4px solid var(--color-champagne);
+    border-radius: var(--radius-md);
+  }
+  .timeline-marker {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-champagne);
+  }
+  .timeline-content h2 {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--color-jade);
+  }
+  .timeline-content p {
+    margin: 0 0 1rem;
+    color: var(--color-body);
+  }
+  .timeline-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .start-pick-band {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .pick-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-brass-light);
+    border-radius: var(--radius-md);
+  }
+  .pick-box h2 {
+    margin: 0.5rem 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--color-jade);
+  }
+  .pick-box p {
+    margin: 0;
+    color: var(--color-body);
+    max-width: 38rem;
+  }
+  .pick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .faq-stack {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .faq-row {
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1.15rem;
+  }
+  .faq-row summary {
+    font-weight: 600;
+    color: var(--color-jade);
+    cursor: pointer;
+  }
+  .faq-row p {
+    margin: 0.65rem 0 0.5rem;
+    font-size: 0.92rem;
+    color: var(--color-body);
+  }
+  .faq-row a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-champagne);
+  }
+</style>

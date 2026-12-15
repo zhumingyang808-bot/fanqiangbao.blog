@@ -1,0 +1,41 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { ARTICLE_CATEGORIES } from '../../data/categories';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('guides');
+  return entries.map((entry, idx) => ({
+    params: { slug: entry.id },
+    props: {
+      entry,
+      prevEntry: idx > 0 ? entries[idx - 1] : null,
+      nextEntry: idx < entries.length - 1 ? entries[idx + 1] : null,
+    },
+  }));
+}
+
+const { entry, prevEntry, nextEntry } = Astro.props;
+const { Content, headings } = await render(entry);
+const catMeta = ARTICLE_CATEGORIES.find((c) => c.id === entry.data.category);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  categoryLabel={entry.data.categoryLabel}
+  categoryHref={catMeta?.href || '/guides/'}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  readingTime={entry.data.readingTime}
+  coreConclusion={entry.data.coreConclusion}
+  canonicalPath={`/guides/${entry.id}/`}
+  headings={headings}
+  brandSlug={entry.data.brandSlug}
+  faqs={entry.data.faqs}
+  related={entry.data.related}
+  prevArticle={prevEntry ? { title: prevEntry.data.title, href: `/guides/${prevEntry.id}/` } : null}
+  nextArticle={nextEntry ? { title: nextEntry.data.title, href: `/guides/${nextEntry.id}/` } : null}
+>
+  <Content />
+</ArticleLayout>

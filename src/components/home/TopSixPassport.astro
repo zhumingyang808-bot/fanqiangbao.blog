@@ -1,0 +1,166 @@
+---
+import { TOP_SIX_BRANDS } from '../../data/brands';
+---
+
+<section class="top-six-section section-pad" aria-labelledby="top-six-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Passport Stamps</span>
+        <h2 id="top-six-title" class="section-title">六大重点品牌</h2>
+        <p class="section-subtitle">按全站固定顺序排列的六家重点机场，均配备独立深度评测与完整套餐参数核对。</p>
+      </div>
+      <a href="/reviews/" class="btn-secondary-link">进入深度评测中心 →</a>
+    </div>
+
+    <div class="passport-grid">
+      {TOP_SIX_BRANDS.map((brand) => {
+        const entryPlan = brand.monthlyPlans[0] || brand.yearlyPlans[0] || brand.oneTimePlans[0];
+        return (
+          <article class="stamp-card">
+            <div class="stamp-head">
+              <div class="stamp-brand">
+                <img src={brand.logo} alt={brand.name} width="44" height="44" loading="lazy" />
+                <div>
+                  <span class="stamp-rank">TOP 0{brand.rank}</span>
+                  <h3 class="stamp-name">{brand.name}</h3>
+                </div>
+              </div>
+              {brand.coupon && <span class="badge-gold">优惠码 {brand.coupon}</span>}
+            </div>
+
+            <div class="stamp-price-bar tabular-nums">
+              <span>起步 {entryPlan ? `¥${entryPlan.price}/${entryPlan.cycleLabel}` : '以官网为准'}</span>
+              <span>流量 {entryPlan?.trafficGb ? `${entryPlan.trafficGb} GB` : '以官网为准'}</span>
+            </div>
+
+            <p class="stamp-desc">{brand.description}</p>
+
+            <ul class="stamp-notes">
+              <li><strong>适合：</strong>{brand.suitableFor.join('、')}</li>
+              <li><strong>注意：</strong>{brand.limitations[0]}</li>
+            </ul>
+
+            <div class="stamp-actions">
+              <a href={`/reviews/${brand.reviewSlug}/`} class="btn-outline">阅读评测</a>
+              <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+                官网入口 →
+              </a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .top-six-section {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .passport-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .stamp-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    padding: 1.5rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .stamp-card:hover {
+    border-color: var(--color-champagne);
+    box-shadow: var(--shadow-card);
+  }
+
+  .stamp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .stamp-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .stamp-rank {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-champagne);
+    font-weight: 700;
+  }
+
+  .stamp-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-jade);
+  }
+
+  .stamp-price-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0.85rem;
+    background-color: var(--color-white);
+    border: 1px dashed var(--color-brass-light);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .stamp-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-body);
+    line-height: 1.65;
+  }
+
+  .stamp-notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.84rem;
+    color: var(--color-muted);
+    display: grid;
+    gap: 0.35rem;
+    flex: 1;
+  }
+
+  .stamp-notes strong {
+    color: var(--color-graphite);
+  }
+
+  .stamp-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    padding-top: 0.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .passport-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1120px) {
+    .passport-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

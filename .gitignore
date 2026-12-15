@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-prod/
+.astro/
+.env
+.env.*
+reports/
+*.log
+NEXT_TASK.md
+.DS_Store
+Thumbs.db

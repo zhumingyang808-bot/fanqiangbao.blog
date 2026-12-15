@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="站内搜索｜翻墙宝"
+  description="搜索翻墙宝全站文章、品牌评测、软件指南、套餐对比与故障排查内容。"
+  canonicalPath="/search/"
+  noindex={true}
+>
+  <section class="section-pad">
+    <div class="container-narrow">
+      <span class="section-kicker">Site Search</span>
+      <h1 class="page-h1">站内中文搜索</h1>
+      <p class="page-lead">输入品牌名称（如快狸、暮光加速）、客户端（如 Clash Verge Rev、Shadowrocket）或网络问题。</p>
+
+      <div class="search-box-wrap">
+        <label for="page-search-input" class="sr-only">搜索全站内容</label>
+        <input type="search" id="page-search-input" placeholder="输入关键词搜索..." />
+        <button type="button" id="page-search-clear" class="btn-outline" hidden>清空</button>
+      </div>
+
+      <div id="page-search-status" class="search-status"></div>
+      <div id="page-search-results" class="search-results"></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-h1 { margin: 0.4rem 0 0.6rem; font-family: var(--font-serif); color: var(--color-jade); }
+  .page-lead { margin: 0 0 1.25rem; color: var(--color-body); }
+  .search-box-wrap { display: flex; gap: 0.65rem; margin-bottom: 1rem; }
+  .search-box-wrap input {
+    flex: 1; min-height: 46px; padding: 0.6rem 1rem;
+    border: 1px solid var(--color-champagne); border-radius: var(--radius-sm);
+    background: var(--color-white); font-size: 1rem;
+  }
+  .search-status { font-size: 0.88rem; color: var(--color-muted); margin-bottom: 1rem; }
+  .search-results { display: grid; gap: 0.85rem; }
+  :global(.ps-item) {
+    display: block; padding: 1.1rem 1.25rem;
+    background: var(--color-white); border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+  :global(.ps-item:hover) { border-color: var(--color-champagne); }
+  :global(.ps-title) { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--color-jade); margin-bottom: 0.3rem; }
+  :global(.ps-excerpt) { font-size: 0.9rem; color: var(--color-body); }
+</style>
+
+<script>
+  const input = document.getElementById('page-search-input') as HTMLInputElement | null;
+  const clearBtn = document.getElementById('page-search-clear');
+  const statusEl = document.getElementById('page-search-status');
+  const resultsEl = document.getElementById('page-search-results');
+
+  let pf: any = null;
+  async function initPf() {
+    if (pf) return pf;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pf = await import(/* @vite-ignore */ pfPath);
+      await pf.init();
+      return pf;
+    } catch {
+      return null;
+    }
+  }
+
+  async function runSearch(q: string) {
+    if (!statusEl || !resultsEl) return;
+    if (clearBtn) clearBtn.hidden = !q;
+    if (!q) {
+      statusEl.textContent = '请输入关键词开始检索。';
+      resultsEl.innerHTML = '';
+      return;
+    }
+    const inst = await initPf();
+    if (!inst) {
+      statusEl.textContent = '搜索索引尚未生成（请先执行构建与 pagefind 索引）。';
+      return;
+    }
+    const res = await inst.search(q);
+    statusEl.textContent = `找到 ${res.results.length} 条与「${q}」相关的结果`;
+    if (!res.results.length) {
+      resultsEl.innerHTML = '';
+      return;
+    }
+    const items = await Promise.all(res.results.slice(0, 20).map((r: any) => r.data()));
+    resultsEl.innerHTML = items
+      .map(
+        (item: any) =>
+          `<a class="ps-item" href="${item.url}"><div class="ps-title">${item.meta?.title || item.url}</div><div class="ps-excerpt">${item.excerpt || ''}</div></a>`
+      )
+      .join('');
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initQ = params.get('q') || '';
+  if (input && initQ) {
+    input.value = initQ;
+    runSearch(initQ);
+  }
+
+  let timer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => runSearch(input.value.trim()), 160);
+  });
+
+  clearBtn?.addEventListener('click', () => {
+    if (input) input.value = '';
+    runSearch('');
+    input?.focus();
+  });
+</script>

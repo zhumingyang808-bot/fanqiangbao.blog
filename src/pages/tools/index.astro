@@ -1,0 +1,838 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { BRANDS } from '../../data/brands';
+---
+
+<BaseLayout
+  title="翻墙宝工具箱｜套餐费用、流量倍率、每GB成本与带宽换算｜翻墙宝"
+  description="六款本地实时计算工具：套餐费用计算器、月流量估算器、流量倍率计算器、每GB成本计算器、品牌自由比较工具与带宽下载速度换算器。"
+  canonicalPath="/tools/"
+>
+  <section class="tools-hero">
+    <div class="container">
+      <span class="section-kicker">Treasure Box Instruments · 08</span>
+      <h1 class="page-h1">翻墙宝工具箱：六款选购核算仪表</h1>
+      <p class="page-lead">
+        所有计算均在本地浏览器即时完成，内置空值、负数与除零保护。核对预算与真实流量后再下单，减少盲目续费。
+      </p>
+      <div class="tool-anchor-nav">
+        <a href="#cost-calculator" class="btn-outline">01 套餐费用</a>
+        <a href="#traffic-estimator" class="btn-outline">02 月流量估算</a>
+        <a href="#multiplier-calculator" class="btn-outline">03 流量倍率</a>
+        <a href="#cost-per-gb" class="btn-outline">04 每GB成本</a>
+        <a href="#brand-compare" class="btn-outline">05 品牌对比</a>
+        <a href="#bandwidth-converter" class="btn-outline">06 带宽换算</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container tools-grid">
+      <!-- 01 套餐费用计算器 -->
+      <article id="cost-calculator" class="tool-card">
+        <div class="tool-head">
+          <div class="tool-head-top">
+            <span class="tool-badge">INSTRUMENT 01</span>
+            <button type="button" class="tool-reset-link" data-reset="t1">重置默认</button>
+          </div>
+          <h2>套餐费用计算器</h2>
+          <p>区分实际付款金额与月均、季度、半年、全年折算成本，避免误解付款周期。</p>
+        </div>
+        <div class="tool-form grid-2">
+          <label>
+            <span>实际付款金额（元）</span>
+            <input type="number" id="t1-price" min="0" step="0.01" value="109" />
+          </label>
+          <label>
+            <span>所选套餐周期</span>
+            <select id="t1-cycle">
+              <option value="1">月付（1个月）</option>
+              <option value="3">季付（3个月）</option>
+              <option value="6">半年付（6个月）</option>
+              <option value="12" selected>年付（12个月）</option>
+            </select>
+          </label>
+        </div>
+        <div class="tool-error" id="t1-error" hidden></div>
+        <div class="tool-result tabular-nums" id="t1-result"></div>
+        <div class="tool-chart tabular-nums" id="t1-chart"></div>
+        <div class="tool-formula">计算公式：折算月均 = 实付金额 ÷ 周期月数；季/半年/全年折算仅用于横向成本参考，不代表支持单独季度付款。</div>
+      </article>
+
+      <!-- 02 月流量估算器 -->
+      <article id="traffic-estimator" class="tool-card">
+        <div class="tool-head">
+          <div class="tool-head-top">
+            <span class="tool-badge">INSTRUMENT 02</span>
+            <button type="button" class="tool-reset-link" data-reset="t2">重置默认</button>
+          </div>
+          <h2>月流量估算器</h2>
+          <p>按网页浏览、AI 工具、1080p/4K 视频与视频会议五类行为估算 30 天用量与占比。</p>
+        </div>
+        <div class="tool-form grid-2">
+          <label>
+            <span>网页浏览（小时/天）</span>
+            <input type="number" id="t2-web" min="0" max="24" step="0.5" value="2.5" />
+          </label>
+          <label>
+            <span>AI 工具对话（小时/天）</span>
+            <input type="number" id="t2-ai" min="0" max="24" step="0.5" value="1" />
+          </label>
+          <label>
+            <span>1080p 高清视频（小时/天）</span>
+            <input type="number" id="t2-hd" min="0" max="24" step="0.5" value="1" />
+          </label>
+          <label>
+            <span>4K 超清视频（小时/天）</span>
+            <input type="number" id="t2-4k" min="0" max="24" step="0.5" value="0" />
+          </label>
+          <label class="span-2">
+            <span>视频会议 / 语音（小时/天）</span>
+            <input type="number" id="t2-meet" min="0" max="24" step="0.5" value="0.5" />
+          </label>
+        </div>
+        <div class="tool-error" id="t2-error" hidden></div>
+        <div class="tool-donut-layout">
+          <div class="donut-ring" id="t2-donut" aria-hidden="true">
+            <div class="donut-center tabular-nums" id="t2-donut-center"></div>
+          </div>
+          <div class="donut-legend tabular-nums" id="t2-legend"></div>
+        </div>
+        <div class="tool-result tabular-nums" id="t2-result"></div>
+        <div class="tool-formula">估算口径：网页 0.08 GB/h · AI 0.06 GB/h · 1080p 2.0 GB/h · 4K 7.5 GB/h · 会议 1.0 GB/h（×30天，建议预留 20% 冗余匹配档位）</div>
+      </article>
+
+      <!-- 03 流量倍率计算器 -->
+      <article id="multiplier-calculator" class="tool-card">
+        <div class="tool-head">
+          <div class="tool-head-top">
+            <span class="tool-badge">INSTRUMENT 03</span>
+            <button type="button" class="tool-reset-link" data-reset="t3">重置默认</button>
+          </div>
+          <h2>流量倍率计算器</h2>
+          <p>核对不同倍率节点下，标称套餐总额对应的理论实际可用流量进度。</p>
+        </div>
+        <div class="tool-form grid-2">
+          <label>
+            <span>套餐总额（GB）</span>
+            <input type="number" id="t3-gb" min="0" step="1" value="120" />
+          </label>
+          <label>
+            <span>节点倍率（x）</span>
+            <input type="number" id="t3-mult" min="0.1" step="0.1" value="2" />
+          </label>
+        </div>
+        <div class="tool-error" id="t3-error" hidden></div>
+        <div class="tool-result tabular-nums" id="t3-result"></div>
+        <div class="tool-progress-block tabular-nums">
+          <div class="progress-labels">
+            <span id="t3-pct-label">可用比例：50.0%</span>
+            <span id="t3-loss-label">倍率折损：60.00 GB</span>
+          </div>
+          <div class="tool-bar-wrap"><div class="tool-bar-fill" id="t3-bar"></div></div>
+        </div>
+        <div class="tool-formula">计算公式：理论可用流量 = 套餐总额 ÷ 节点倍率</div>
+      </article>
+
+      <!-- 04 每 GB 费用计算器 -->
+      <article id="cost-per-gb" class="tool-card">
+        <div class="tool-head">
+          <div class="tool-head-top">
+            <span class="tool-badge">INSTRUMENT 04</span>
+            <button type="button" class="tool-reset-link" data-reset="t4">重置默认</button>
+          </div>
+          <h2>每 GB 成本计算器</h2>
+          <p>对比套餐标称单价与计入倍率后的实际使用每 GB 成本。</p>
+        </div>
+        <div class="tool-form grid-3">
+          <label>
+            <span>套餐实付金额（元）</span>
+            <input type="number" id="t4-price" min="0" step="0.01" value="20" />
+          </label>
+          <label>
+            <span>对应总流量（GB）</span>
+            <input type="number" id="t4-gb" min="0.1" step="1" value="120" />
+          </label>
+          <label>
+            <span>节点倍率（x）</span>
+            <input type="number" id="t4-mult" min="0.1" step="0.1" value="1" />
+          </label>
+        </div>
+        <div class="tool-error" id="t4-error" hidden></div>
+        <div class="tool-result tabular-nums" id="t4-result"></div>
+        <div class="tool-chart tabular-nums" id="t4-chart"></div>
+        <div class="tool-formula">计算公式：标准每 GB 成本 = 金额 ÷ 流量；实际每 GB 成本 = 金额 ÷ (流量 ÷ 倍率)</div>
+      </article>
+
+      <!-- 06 带宽与下载速度换算器 -->
+      <article id="bandwidth-converter" class="tool-card span-full-md">
+        <div class="tool-head">
+          <div class="tool-head-top">
+            <span class="tool-badge">INSTRUMENT 06</span>
+            <button type="button" class="tool-reset-link" data-reset="t6">重置默认</button>
+          </div>
+          <h2>带宽与下载速度换算器</h2>
+          <p>在 Mbps（带宽）与 MB/s（下载速度）之间换算，并同时输出常见文件体积的理论下载耗时。</p>
+        </div>
+        <div class="tool-form grid-2">
+          <label>
+            <span>线路带宽（Mbps）</span>
+            <input type="number" id="t6-mbps" min="0" step="1" value="100" />
+          </label>
+          <label>
+            <span>自定义文件大小（GB）</span>
+            <input type="number" id="t6-size" min="0" step="0.1" value="5" />
+          </label>
+        </div>
+        <div class="tool-error" id="t6-error" hidden></div>
+        <div class="tool-result tabular-nums" id="t6-result"></div>
+        <div class="speed-presets tabular-nums" id="t6-presets"></div>
+        <div class="tool-formula">计算公式：理论峰值下载速度 (MB/s) = 带宽 (Mbps) ÷ 8；1 GB = 1000 MB，1 MB = 1,000,000 字节；下载时间 (秒) = 文件大小 (MB) ÷ 速度 (MB/s)</div>
+      </article>
+    </div>
+
+    <!-- 05 品牌自由比较工具 (全宽) -->
+    <div class="container" style="margin-top: 1.75rem;">
+      <article id="brand-compare" class="tool-card">
+        <div class="tool-head">
+          <div class="tool-head-top">
+            <span class="tool-badge">INSTRUMENT 05</span>
+            <span class="compare-count-pill" id="t5-count-pill">已选 3 家（支持 2–4 家）</span>
+          </div>
+          <h2>品牌自由比较工具（2–4 家并排对比）</h2>
+          <p>从全部 {BRANDS.length} 家收录品牌中选择 2–4 家不重复品牌，实时对比入门价格、流量配额、专线说明、优惠码与官网入口。</p>
+        </div>
+        <div class="compare-controls">
+          {[0, 1, 2, 3].map((idx) => (
+            <label>
+              <span>对比栏位 {idx + 1}{idx >= 2 ? '（可选）' : ''}</span>
+              <select class="t5-select" data-t5-slot={idx}>
+                <option value="">— 不选择 —</option>
+                {BRANDS.map((b, bIdx) => (
+                  <option value={b.id} selected={idx < 3 && bIdx === idx}>
+                    TOP {String(b.rank).padStart(2, '0')} · {b.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
+        </div>
+        <div class="tool-error" id="t5-error" hidden></div>
+        <div class="table-scroll" style="margin-top: 0.5rem;">
+          <table id="t5-table">
+            <thead>
+              <tr id="t5-thead-row"></tr>
+            </thead>
+            <tbody class="tabular-nums" id="t5-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tools-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.25rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0 0 1.25rem;
+    max-width: 46rem;
+    color: var(--color-body);
+  }
+  .tool-anchor-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .tool-card {
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-brass-light);
+    border-top: 3px solid var(--color-jade);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .tool-head-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .tool-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-champagne-dark);
+  }
+  .tool-reset-link {
+    border: 1px solid var(--color-divider);
+    background: var(--color-ivory);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+  }
+  .tool-reset-link:hover {
+    border-color: var(--color-champagne);
+    color: var(--color-jade);
+  }
+  .tool-head h2 {
+    margin: 0.25rem 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--color-jade);
+  }
+  .tool-head p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-body);
+  }
+  .tool-form {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .tool-form label,
+  .compare-controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+  .tool-form input,
+  .tool-form select,
+  .compare-controls select {
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    background: var(--color-ivory);
+    color: var(--color-jade);
+    font-weight: 600;
+  }
+  .tool-result {
+    padding: 0.95rem 1rem;
+    background: var(--color-callout-conclusion-bg);
+    border-left: 4px solid var(--color-jade);
+    border-radius: var(--radius-sm);
+    font-size: 0.93rem;
+    display: grid;
+    gap: 0.32rem;
+  }
+  .tool-error {
+    padding: 0.75rem 1rem;
+    background: var(--color-callout-warning-bg);
+    border-left: 4px solid var(--color-callout-warning-border);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    color: #7A4A24;
+  }
+  .tool-chart {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0.85rem;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+  }
+  :global(.chart-row) {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr 5.5rem;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+  }
+  :global(.chart-track) {
+    height: 10px;
+    background: var(--color-warm-beige);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  :global(.chart-bar) {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-jade), var(--color-champagne));
+    transition: width 220ms ease;
+  }
+  :global(.chart-bar.is-muted) {
+    background: #8B9B97;
+  }
+  :global(.chart-val) {
+    text-align: right;
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .tool-donut-layout {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.85rem;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+  }
+  .donut-ring {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(#073F3B 0deg 360deg);
+  }
+  .donut-center {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: var(--color-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-jade);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .donut-legend {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+  }
+  :global(.legend-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  :global(.legend-dot) {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+  }
+
+  .tool-progress-block {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: var(--color-muted);
+  }
+  .tool-bar-wrap {
+    height: 10px;
+    background: var(--color-warm-beige);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .tool-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--color-jade), var(--color-champagne));
+    transition: width 200ms ease;
+  }
+  .speed-presets {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  :global(.preset-box) {
+    padding: 0.6rem 0.75rem;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+  }
+  :global(.preset-box strong) {
+    display: block;
+    color: var(--color-jade);
+    font-size: 0.92rem;
+  }
+  .compare-count-pill {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.18rem 0.6rem;
+    border-radius: 999px;
+    background: var(--color-warm-beige);
+    color: var(--color-jade);
+  }
+  .tool-formula {
+    margin-top: auto;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--color-divider);
+  }
+  .compare-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .tools-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .span-full-md {
+      grid-column: 1 / -1;
+    }
+    .tool-form.grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tool-form.grid-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .span-2 {
+      grid-column: 1 / -1;
+    }
+    .speed-presets {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .compare-controls {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
+
+<script define:vars={{ brandsJson: JSON.stringify(BRANDS) }}>
+  const brands = JSON.parse(brandsJson);
+
+  function safeNum(el) {
+    if (!el || el.value.trim() === '') return null;
+    const v = Number(el.value);
+    if (!Number.isFinite(v)) return null;
+    return v;
+  }
+
+  // Tool 01
+  const t1Price = document.getElementById('t1-price');
+  const t1Cycle = document.getElementById('t1-cycle');
+  const t1Res = document.getElementById('t1-result');
+  const t1Err = document.getElementById('t1-error');
+  const t1Chart = document.getElementById('t1-chart');
+
+  function calcT1() {
+    if (!t1Res || !t1Err || !t1Chart) return;
+    const price = safeNum(t1Price);
+    const months = Number((t1Cycle && t1Cycle.value) || 1);
+    if (price === null || price < 0) {
+      t1Err.hidden = false;
+      t1Err.textContent = '请输入有效的非负付款金额。';
+      t1Res.innerHTML = '';
+      t1Chart.innerHTML = '';
+      return;
+    }
+    t1Err.hidden = true;
+    const monthly = price / months;
+    const q = monthly * 3;
+    const h = monthly * 6;
+    const y = monthly * 12;
+    t1Res.innerHTML = `
+      <div>本次实际付款金额：<strong>¥${price.toFixed(2)}</strong></div>
+      <div>折算月均费用：<strong>约 ¥${monthly.toFixed(2)}/月</strong></div>
+      <div>季度 / 半年 / 全年折算参考：<strong>¥${q.toFixed(2)} / ¥${h.toFixed(2)} / ¥${y.toFixed(2)}</strong></div>
+    `;
+    const maxVal = Math.max(y, 1);
+    const bars = [
+      ['月均折算', monthly],
+      ['季度折算 (3月)', q],
+      ['半年折算 (6月)', h],
+      ['全年折算 (12月)', y],
+    ];
+    t1Chart.innerHTML = bars
+      .map(
+        ([label, val]) => `
+        <div class="chart-row">
+          <span>${label}</span>
+          <div class="chart-track"><div class="chart-bar" style="width:${((val / maxVal) * 100).toFixed(1)}%"></div></div>
+          <span class="chart-val">¥${val.toFixed(2)}</span>
+        </div>`
+      )
+      .join('');
+  }
+  t1Price && t1Price.addEventListener('input', calcT1);
+  t1Cycle && t1Cycle.addEventListener('change', calcT1);
+
+  // Tool 02
+  const t2Web = document.getElementById('t2-web');
+  const t2Ai = document.getElementById('t2-ai');
+  const t2Hd = document.getElementById('t2-hd');
+  const t24k = document.getElementById('t2-4k');
+  const t2Meet = document.getElementById('t2-meet');
+  const t2Res = document.getElementById('t2-result');
+  const t2Err = document.getElementById('t2-error');
+  const t2Donut = document.getElementById('t2-donut');
+  const t2Center = document.getElementById('t2-donut-center');
+  const t2Legend = document.getElementById('t2-legend');
+
+  function calcT2() {
+    if (!t2Res || !t2Err || !t2Donut || !t2Center || !t2Legend) return;
+    const vals = [safeNum(t2Web), safeNum(t2Ai), safeNum(t2Hd), safeNum(t24k), safeNum(t2Meet)];
+    if (vals.some((v) => v === null || v < 0 || v > 24)) {
+      t2Err.hidden = false;
+      t2Err.textContent = '每日使用时长需在 0 到 24 小时之间。';
+      t2Res.innerHTML = '';
+      t2Legend.innerHTML = '';
+      return;
+    }
+    t2Err.hidden = true;
+    const [w, ai, hd, k4, m] = vals;
+    const parts = [
+      { label: '网页浏览', gb: w * 0.08 * 30, color: '#073F3B' },
+      { label: 'AI 工具', gb: ai * 0.06 * 30, color: '#3E726E' },
+      { label: '1080p 视频', gb: hd * 2.0 * 30, color: '#BD955B' },
+      { label: '4K 视频', gb: k4 * 7.5 * 30, color: '#9A7136' },
+      { label: '视频会议', gb: m * 1.0 * 30, color: '#8CA39E' },
+    ];
+    const monthlyGb = parts.reduce((s, p) => s + p.gb, 0);
+    const dailyGb = monthlyGb / 30;
+    const buffered = monthlyGb * 1.2;
+    const tier =
+      buffered <= 70 ? '轻量档（66–100 GB/月）' : buffered <= 150 ? '均衡档（120–160 GB/月）' : buffered <= 300 ? '进阶档（240–300 GB/月）' : '大流量档（500 GB–1 TB/月）';
+
+    let accDeg = 0;
+    const segs = [];
+    if (monthlyGb <= 0) {
+      t2Donut.style.background = 'conic-gradient(#E4E7E3 0deg 360deg)';
+    } else {
+      for (const p of parts) {
+        const deg = (p.gb / monthlyGb) * 360;
+        if (deg > 0) {
+          segs.push(`${p.color} ${accDeg.toFixed(1)}deg ${(accDeg + deg).toFixed(1)}deg`);
+          accDeg += deg;
+        }
+      }
+      t2Donut.style.background = `conic-gradient(${segs.join(', ')})`;
+    }
+    t2Center.innerHTML = `<span>${monthlyGb.toFixed(0)} GB</span><span style="font-size:0.68rem;color:#677572;">30天合计</span>`;
+    t2Legend.innerHTML = parts
+      .map((p) => {
+        const pct = monthlyGb > 0 ? ((p.gb / monthlyGb) * 100).toFixed(1) : '0.0';
+        return `<div class="legend-item"><span><i class="legend-dot" style="background:${p.color}"></i>${p.label}</span><strong>${p.gb.toFixed(1)} GB (${pct}%)</strong></div>`;
+      })
+      .join('');
+    t2Res.innerHTML = `
+      <div>每日估算消耗：<strong>${dailyGb.toFixed(2)} GB/天</strong> · 30 天估算：<strong>${monthlyGb.toFixed(1)} GB/月</strong></div>
+      <div>含 20% 安全余量建议：<strong>${buffered.toFixed(1)} GB/月 → ${tier}</strong></div>
+    `;
+  }
+  [t2Web, t2Ai, t2Hd, t24k, t2Meet].forEach((el) => el && el.addEventListener('input', calcT2));
+
+  // Tool 03
+  const t3Gb = document.getElementById('t3-gb');
+  const t3Mult = document.getElementById('t3-mult');
+  const t3Res = document.getElementById('t3-result');
+  const t3Err = document.getElementById('t3-error');
+  const t3Bar = document.getElementById('t3-bar');
+  const t3PctLabel = document.getElementById('t3-pct-label');
+  const t3LossLabel = document.getElementById('t3-loss-label');
+
+  function calcT3() {
+    if (!t3Res || !t3Err || !t3Bar || !t3PctLabel || !t3LossLabel) return;
+    const gb = safeNum(t3Gb);
+    const mult = safeNum(t3Mult);
+    if (gb === null || gb < 0 || mult === null || mult <= 0) {
+      t3Err.hidden = false;
+      t3Err.textContent = '请输入非负套餐流量，且节点倍率必须大于 0。';
+      t3Res.innerHTML = '';
+      t3Bar.style.width = '0%';
+      return;
+    }
+    t3Err.hidden = true;
+    const usable = gb / mult;
+    const pct = Math.min(100, (usable / Math.max(gb, 1)) * 100);
+    const diff = gb - usable;
+    t3Res.innerHTML = `
+      <div>理论实际可用流量：<strong>${usable.toFixed(2)} GB</strong></div>
+      <div>说明：${gb} GB 在 ${mult} 倍倍率节点下可实际传输约 ${usable.toFixed(2)} GB 数据。</div>
+    `;
+    t3Bar.style.width = `${pct.toFixed(1)}%`;
+    t3PctLabel.textContent = `有效利用率：${pct.toFixed(1)}%`;
+    t3LossLabel.textContent = diff >= 0 ? `倍率折损：${diff.toFixed(2)} GB` : `低倍率增益：+${Math.abs(diff).toFixed(2)} GB`;
+  }
+  [t3Gb, t3Mult].forEach((el) => el && el.addEventListener('input', calcT3));
+
+  // Tool 04
+  const t4Price = document.getElementById('t4-price');
+  const t4Gb = document.getElementById('t4-gb');
+  const t4Mult = document.getElementById('t4-mult');
+  const t4Res = document.getElementById('t4-result');
+  const t4Err = document.getElementById('t4-error');
+  const t4Chart = document.getElementById('t4-chart');
+
+  function calcT4() {
+    if (!t4Res || !t4Err || !t4Chart) return;
+    const price = safeNum(t4Price);
+    const gb = safeNum(t4Gb);
+    const mult = safeNum(t4Mult);
+    if (price === null || price < 0 || gb === null || gb <= 0 || mult === null || mult <= 0) {
+      t4Err.hidden = false;
+      t4Err.textContent = '金额需 ≥ 0，流量与倍率必须大于 0。';
+      t4Res.innerHTML = '';
+      t4Chart.innerHTML = '';
+      return;
+    }
+    t4Err.hidden = true;
+    const stdCost = price / gb;
+    const realCost = price / (gb / mult);
+    t4Res.innerHTML = `
+      <div>标准每 GB 成本：<strong>¥${stdCost.toFixed(3)} / GB</strong></div>
+      <div>计入 ${mult}x 倍率后实际成本：<strong>¥${realCost.toFixed(3)} / GB</strong></div>
+    `;
+    const maxC = Math.max(stdCost, realCost, 0.001);
+    t4Chart.innerHTML = `
+      <div class="chart-row">
+        <span>标称 1x 单价</span>
+        <div class="chart-track"><div class="chart-bar is-muted" style="width:${((stdCost / maxC) * 100).toFixed(1)}%"></div></div>
+        <span class="chart-val">¥${stdCost.toFixed(3)}</span>
+      </div>
+      <div class="chart-row">
+        <span>计入 ${mult}x 实际</span>
+        <div class="chart-track"><div class="chart-bar" style="width:${((realCost / maxC) * 100).toFixed(1)}%"></div></div>
+        <span class="chart-val">¥${realCost.toFixed(3)}</span>
+      </div>
+    `;
+  }
+  [t4Price, t4Gb, t4Mult].forEach((el) => el && el.addEventListener('input', calcT4));
+
+  // Tool 05
+  const t5Selects = document.querySelectorAll('.t5-select');
+  const t5Thead = document.getElementById('t5-thead-row');
+  const t5Tbody = document.getElementById('t5-tbody');
+  const t5Err = document.getElementById('t5-error');
+  const t5CountPill = document.getElementById('t5-count-pill');
+
+  function renderT5() {
+    if (!t5Thead || !t5Tbody || !t5Err || !t5CountPill) return;
+    const rawIds = Array.from(t5Selects).map((s) => s.value).filter(Boolean);
+    const uniqueIds = Array.from(new Set(rawIds));
+    t5CountPill.textContent = `已选 ${uniqueIds.length} 家（支持 2–4 家）`;
+
+    if (rawIds.length !== uniqueIds.length) {
+      t5Err.hidden = false;
+      t5Err.textContent = '检测到重复选择的品牌，对比表格已自动去重；请在下方选择不同品牌进行对照。';
+    } else if (uniqueIds.length < 2) {
+      t5Err.hidden = false;
+      t5Err.textContent = '请至少选择 2 家不同品牌，以便生成并排对比视图（最多支持 4 家）。';
+    } else {
+      t5Err.hidden = true;
+    }
+
+    const chosen = uniqueIds.map((id) => brands.find((b) => b.id === id)).filter(Boolean);
+    if (chosen.length === 0) {
+      t5Thead.innerHTML = '';
+      t5Tbody.innerHTML = '';
+      return;
+    }
+
+    t5Thead.innerHTML = `<th>对比维度</th>${chosen.map((b) => `<th>${b.name}</th>`).join('')}`;
+    const getEntry = (b) => b.monthlyPlans[0] || b.yearlyPlans[0] || b.oneTimePlans[0];
+    const rows = [
+      ['编辑排名', ...chosen.map((b) => `TOP ${String(b.rank).padStart(2, '0')}`)],
+      ['入门价格', ...chosen.map((b) => { const e = getEntry(b); return e ? `¥${e.price}/${e.cycleLabel}` : '以官网为准'; })],
+      ['入门流量', ...chosen.map((b) => { const e = getEntry(b); return e && e.trafficGb ? `${e.trafficGb} GB` : '以官网为准'; })],
+      ['线路说明', ...chosen.map((b) => b.lineType || '以官网为准')],
+      ['倍率规则', ...chosen.map((b) => b.multiplier || '以官网为准')],
+      ['优惠码', ...chosen.map((b) => b.coupon || '暂无')],
+      ['官网入口', ...chosen.map((b) => `<a href="${b.registerUrl}" target="_blank" rel="noopener noreferrer sponsored">前往官网 →</a>`)],
+    ];
+    t5Tbody.innerHTML = rows
+      .map((r) => `<tr><td><strong>${r[0]}</strong></td>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`)
+      .join('');
+  }
+  t5Selects.forEach((s) => s.addEventListener('change', renderT5));
+
+  // Tool 06
+  const t6Mbps = document.getElementById('t6-mbps');
+  const t6Size = document.getElementById('t6-size');
+  const t6Res = document.getElementById('t6-result');
+  const t6Err = document.getElementById('t6-error');
+  const t6Presets = document.getElementById('t6-presets');
+
+  function formatDuration(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '—';
+    const h = Math.floor(sec / 3600);
+    const m = Math.floor((sec % 3600) / 60);
+    const s = Math.round(sec % 60);
+    if (h > 0) return `${h} 时 ${m} 分 ${s} 秒`;
+    if (m > 0) return `${m} 分 ${s} 秒`;
+    return `${s} 秒`;
+  }
+
+  function calcT6() {
+    if (!t6Res || !t6Err || !t6Presets) return;
+    const mbps = safeNum(t6Mbps);
+    const sizeGb = safeNum(t6Size);
+    if (mbps === null || mbps <= 0 || sizeGb === null || sizeGb < 0) {
+      t6Err.hidden = false;
+      t6Err.textContent = '带宽必须大于 0 Mbps，文件大小需 ≥ 0 GB。';
+      t6Res.innerHTML = '';
+      t6Presets.innerHTML = '';
+      return;
+    }
+    t6Err.hidden = true;
+    const mbs = mbps / 8;
+    const totalSec = (sizeGb * 1000) / mbs;
+    t6Res.innerHTML = `
+      <div>理论峰值下载速度：<strong>${mbs.toFixed(2)} MB/s</strong></div>
+      <div>下载 ${sizeGb} GB 文件预计耗时：<strong>${formatDuration(totalSec)}</strong>（按 1 GB = 1000 MB 理想无损耗）</div>
+    `;
+    const samples = [
+      ['100 MB 安装包', 100 / mbs],
+      ['1 GB 高清视频', 1000 / mbs],
+      ['5 GB 系统镜像', (5 * 1000) / mbs],
+      ['20 GB 游戏资源', (20 * 1000) / mbs],
+    ];
+    t6Presets.innerHTML = samples
+      .map(([name, sec]) => `<div class="preset-box"><span>${name}</span><strong>${formatDuration(sec)}</strong></div>`)
+      .join('');
+  }
+  [t6Mbps, t6Size].forEach((el) => el && el.addEventListener('input', calcT6));
+
+  // Reset handlers
+  document.querySelectorAll('[data-reset]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-reset');
+      if (target === 't1' && t1Price && t1Cycle) { t1Price.value = '109'; t1Cycle.value = '12'; calcT1(); }
+      if (target === 't2' && t2Web && t2Ai && t2Hd && t24k && t2Meet) {
+        t2Web.value = '2.5'; t2Ai.value = '1'; t2Hd.value = '1'; t24k.value = '0'; t2Meet.value = '0.5'; calcT2();
+      }
+      if (target === 't3' && t3Gb && t3Mult) { t3Gb.value = '120'; t3Mult.value = '2'; calcT3(); }
+      if (target === 't4' && t4Price && t4Gb && t4Mult) { t4Price.value = '20'; t4Gb.value = '120'; t4Mult.value = '1'; calcT4(); }
+      if (target === 't6' && t6Mbps && t6Size) { t6Mbps.value = '100'; t6Size.value = '5'; calcT6(); }
+    });
+  });
+
+  calcT1();
+  calcT2();
+  calcT3();
+  calcT4();
+  renderT5();
+  calcT6();
+</script>

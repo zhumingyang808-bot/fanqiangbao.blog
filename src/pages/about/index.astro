@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+---
+
+<BaseLayout title="关于本站｜翻墙宝" description="关于翻墙宝（fanqiangbao.blog）的内容定位、编辑方法与品牌收录原则说明。" canonicalPath="/about/">
+  <section class="section-pad">
+    <div class="container-narrow legal-doc">
+      <span class="section-kicker">About</span>
+      <h1>关于翻墙宝</h1>
+      <p><strong>{SITE.name}（fanqiangbao.blog）</strong>是专注于翻墙软件选购、机场套餐比较、客户端配置指南与网络基础知识整理的中文独立内容平台。我们的核心口号是「{SITE.slogan}」。</p>
+      <h2>编辑与整理原则</h2>
+      <ul>
+        <li><strong>统一口径比较：</strong>月付、年付与一次性流量分别列示，年付明确写清首次付款金额与折算月均费用。</li>
+        <li><strong>区分客户端与服务商：</strong>明确区分桌面/移动端图形客户端、底层网络内核与提供节点订阅的服务商。</li>
+        <li><strong>不虚构参数：</strong>对未提供明确流量额度、线路类型或设备限制的项目保持留白并提示以结算页为准。</li>
+        <li><strong>安全优先：</strong>所有客户端下载引导均指向官方开源仓库或官方应用商店，不提供来历不明的第三方安装包。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc { background: var(--color-white); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .legal-doc h1 { font-family: var(--font-serif); color: var(--color-jade); margin: 0.4rem 0 1rem; }
+  .legal-doc h2 { font-family: var(--font-serif); color: var(--color-jade); margin: 1.75rem 0 0.75rem; font-size: 1.3rem; }
+  .legal-doc p, .legal-doc li { color: var(--color-body); line-height: 1.8; }
+</style>

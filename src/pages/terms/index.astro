@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="使用条款｜翻墙宝" description="翻墙宝网站内容阅读、工具使用与外链访问条款说明。" canonicalPath="/terms/">
+  <section class="section-pad">
+    <div class="container-narrow legal-doc">
+      <span class="section-kicker">Terms of Use</span>
+      <h1>使用条款</h1>
+      <p>访问与使用翻墙宝（https://fanqiangbao.blog）即表示您理解并同意以下条款：</p>
+      <ul>
+        <li>本站所载软件教程、网络知识与品牌套餐信息仅供信息参考与技术学习使用，请严格遵守所在地法律法规与平台服务条款。</li>
+        <li>本站不直接销售网络订阅服务，亦不提供任何软件托管或付费代购服务。</li>
+        <li>未经允许，不得批量抓取本站原创文章用于商业镜像站群。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc { background: var(--color-white); padding: clamp(1.5rem, 3vw, 2.5rem); border: 1px solid var(--color-divider); border-radius: var(--radius-md); }
+  .legal-doc h1 { font-family: var(--font-serif); color: var(--color-jade); margin: 0.4rem 0 1rem; }
+  .legal-doc p, .legal-doc li { color: var(--color-body); line-height: 1.8; }
+</style>

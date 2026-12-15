@@ -1,0 +1,434 @@
+---
+import { BRANDS } from '../../data/brands';
+
+const kuaili = BRANDS[0];
+const featuredPlans = [
+  {
+    plan: kuaili.monthlyPlans[1], // 小狸 22元/150GB
+    highlight: true,
+    badge: '重点推荐',
+    discountNote: '使用优惠码 kl888 8折参考 ¥17.60/月',
+  },
+  {
+    plan: kuaili.monthlyPlans[0], // 月狸 15元/66GB
+    highlight: false,
+    badge: '轻量入门',
+    discountNote: '使用优惠码 kl888 8折参考 ¥12.00/月',
+  },
+  {
+    plan: kuaili.yearlyPlans[0], // 森狸 120元/年 66GB/月
+    highlight: false,
+    badge: '年付高性价比',
+    discountNote: '年付实付 ¥120/年 · 折算月均 ¥10.00/月（码后参考约 ¥8.00/月）',
+  },
+  {
+    plan: kuaili.oneTimePlans[0], // 狸王 99元一次性 100GB
+    highlight: false,
+    badge: '不限时备用',
+    discountNote: '实际支付 ¥99.00（100GB 总量不限时，不适用八折）',
+  },
+];
+---
+
+<section class="kuaili-section section-pad" aria-labelledby="kuaili-title">
+  <div class="container">
+    <div class="passport-frame">
+      <div class="passport-left">
+        <div>
+          <div class="passport-top-meta">
+            <span class="badge-gold">TOP 01 · 编辑重点推荐</span>
+            <span class="passport-code">PASSPORT NO. FQB-01</span>
+          </div>
+
+          <div class="passport-brand-row">
+            <img src={kuaili.logo} alt={kuaili.name} width="58" height="58" class="passport-seal" />
+            <div>
+              <h2 id="kuaili-title" class="passport-brand-name">{kuaili.name}</h2>
+              <p class="passport-brand-tag">{kuaili.shortTag}</p>
+            </div>
+          </div>
+
+          <p class="passport-desc">{kuaili.description}</p>
+        </div>
+
+        <div class="passport-facts">
+          <div>
+            <span class="fact-label">起步月付</span>
+            <strong class="fact-val tabular-nums">¥15/月（66GB）</strong>
+          </div>
+          <div>
+            <span class="fact-label">主力推荐</span>
+            <strong class="fact-val tabular-nums">¥22/月（150GB）</strong>
+          </div>
+          <div>
+            <span class="fact-label">线路架构</span>
+            <strong class="fact-val">{kuaili.lineType}</strong>
+          </div>
+          <div>
+            <span class="fact-label">倍率政策</span>
+            <strong class="fact-val">{kuaili.multiplier}</strong>
+          </div>
+        </div>
+
+        <div class="passport-notes">
+          <p><strong>适合人群：</strong>{kuaili.suitableFor.join('、')}。</p>
+          <p><strong>购买注意：</strong>{kuaili.limitations[0]}；{kuaili.limitations[1]}。</p>
+        </div>
+
+        <div class="passport-cta-row">
+          <a href={kuaili.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+            前往快狸官网 →
+          </a>
+          <a href="/reviews/kuaili-review/" class="btn-outline">阅读完整评测</a>
+          {kuaili.coupon && (
+            <button type="button" class="coupon-copy-btn" data-copy-coupon={kuaili.coupon}>
+              <span>优惠码：</span>
+              <strong class="tabular-nums">{kuaili.coupon}</strong>
+              <span class="copy-tag">点击复制</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div class="passport-right">
+        <div class="passport-ledger-header">
+          <strong>快狸代表套餐对照</strong>
+          <span>月付 → 年付 → 一次性</span>
+        </div>
+        <div class="passport-plan-list">
+          {featuredPlans.map(({ plan, highlight, badge, discountNote }) => (
+            <div class={`passport-plan-card ${highlight ? 'is-featured' : ''}`}>
+              <div class="plan-card-top">
+                <div class="plan-name-group">
+                  <span class="plan-cycle-tag">{plan.cycleLabel}</span>
+                  <strong class="plan-title">{plan.name}</strong>
+                </div>
+                <span class={`plan-badge ${highlight ? 'is-gold' : ''}`}>{badge}</span>
+              </div>
+              <div class="plan-card-mid tabular-nums">
+                <div class="plan-price-main">
+                  <span class="currency">¥</span>
+                  <span class="amount">{plan.price}</span>
+                  <span class="unit">/{plan.cycle === 'yearly' ? '年' : plan.cycle === 'onetime' ? '一次性' : '月'}</span>
+                </div>
+                <div class="plan-traffic">{plan.trafficGb} GB{plan.cycle === 'onetime' ? ' 总额' : '/月'}</div>
+              </div>
+              <p class="plan-discount-line tabular-nums">{discountNote}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kuaili-section {
+    background-color: var(--color-warm-beige);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .passport-frame {
+    display: grid;
+    grid-template-columns: 1fr;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-brass-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .passport-left {
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background-color: var(--color-white);
+  }
+
+  .passport-top-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .passport-code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    letter-spacing: 0.08em;
+  }
+
+  .passport-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .passport-seal {
+    flex-shrink: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(7, 63, 59, 0.12);
+  }
+
+  .passport-brand-name {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 2.4vw, 2.25rem);
+    color: var(--color-jade);
+  }
+
+  .passport-brand-tag {
+    margin: 0.2rem 0 0;
+    font-size: 0.92rem;
+    color: var(--color-champagne-dark);
+    font-weight: 600;
+  }
+
+  .passport-desc {
+    margin: 0;
+    color: var(--color-body);
+    font-size: 0.96rem;
+    line-height: 1.7;
+  }
+
+  .passport-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    background-color: var(--color-ivory);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-md);
+  }
+
+  .fact-label {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--color-muted);
+  }
+
+  .fact-val {
+    font-size: 0.9rem;
+    color: var(--color-jade);
+  }
+
+  .passport-notes {
+    font-size: 0.88rem;
+    color: var(--color-body);
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .passport-notes p {
+    margin: 0;
+  }
+
+  .passport-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.55rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--color-champagne);
+    background-color: #fbf6ec;
+    color: var(--color-jade);
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .coupon-copy-btn:hover {
+    background-color: #f4ebd8;
+    border-color: var(--color-jade);
+  }
+
+  .copy-tag {
+    font-size: 0.74rem;
+    padding: 0.12rem 0.45rem;
+    border-radius: 4px;
+    background-color: var(--color-jade);
+    color: var(--color-white);
+  }
+
+  /* 右侧改为温润象牙金护照账本，去除厚重深绿 */
+  .passport-right {
+    background: linear-gradient(180deg, #faf6ed 0%, #f3eadc 100%);
+    border-top: 1px solid var(--color-brass-light);
+    padding: clamp(1.35rem, 2.6vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .passport-ledger-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.84rem;
+    color: var(--color-jade);
+    padding-bottom: 0.65rem;
+    border-bottom: 1px dashed rgba(189, 149, 91, 0.55);
+  }
+
+  .passport-ledger-header span {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+  }
+
+  .passport-plan-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .passport-plan-card {
+    padding: 0.85rem 1rem;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition-fast);
+  }
+
+  .passport-plan-card.is-featured {
+    border: 1.5px solid var(--color-jade);
+    box-shadow: 0 6px 16px rgba(7, 63, 59, 0.08);
+    background: linear-gradient(180deg, #ffffff 0%, #fcf9f2 100%);
+  }
+
+  .plan-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .plan-name-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .plan-cycle-tag {
+    font-size: 0.72rem;
+    padding: 0.1rem 0.42rem;
+    border-radius: 4px;
+    background-color: var(--color-warm-beige);
+    color: var(--color-jade);
+    font-weight: 600;
+  }
+
+  .plan-title {
+    font-size: 0.96rem;
+    color: var(--color-jade);
+  }
+
+  .plan-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .plan-badge.is-gold {
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background-color: var(--color-jade);
+    color: var(--color-brass-light);
+  }
+
+  .plan-card-mid {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .plan-price-main {
+    color: var(--color-jade);
+    font-weight: 700;
+  }
+
+  .plan-price-main .amount {
+    font-size: 1.4rem;
+  }
+
+  .plan-price-main .unit {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .plan-traffic {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--color-jade);
+  }
+
+  .plan-discount-line {
+    margin: 0.3rem 0 0;
+    font-size: 0.8rem;
+    color: var(--color-champagne-dark);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 1023px) {
+    .passport-right {
+      order: 1;
+      border-top: none;
+      border-bottom: 1px solid var(--color-brass-light);
+    }
+    .passport-left {
+      order: 2;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .passport-frame {
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+    .passport-right {
+      border-top: none;
+      border-left: 1px solid var(--color-brass-light);
+    }
+    .passport-facts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-copy-coupon]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const code = btn.getAttribute('data-copy-coupon');
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code);
+        const tag = btn.querySelector('.copy-tag');
+        if (tag) {
+          const orig = tag.textContent;
+          tag.textContent = '已复制';
+          setTimeout(() => {
+            tag.textContent = orig;
+          }, 1800);
+        }
+      } catch {
+        // Ignore clipboard errors in restricted contexts
+      }
+    });
+  });
+</script>

@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans';
+---
+
+<BaseLayout
+  title="套餐对比中心｜月付、年付与一次性流量费用对照｜翻墙宝"
+  description="按月付、年付、一次性流量三种计费周期分类对比全部收录机场套餐，明确标示首次付款、折算月均与参考每 GB 单价。"
+  canonicalPath="/compare/"
+>
+  <section class="compare-hero">
+    <div class="container">
+      <span class="section-kicker">Plan Comparison · 04</span>
+      <h1 class="page-h1">套餐对比中心：全周期费用账本</h1>
+      <p class="page-lead">
+        不同计费周期不能直接混排对比。本站严格将月付、年付与一次性不限时流量分开列示，并统一换算参考每 GB 单价。
+      </p>
+      <div class="jump-links">
+        <a href="#monthly" class="btn-outline">月付套餐 ({MONTHLY_PLANS.length})</a>
+        <a href="#yearly" class="btn-outline">年付套餐 ({YEARLY_PLANS.length})</a>
+        <a href="#onetime" class="btn-outline">一次性流量 ({ONETIME_PLANS.length})</a>
+        <a href="/tools/#brand-compare" class="btn-primary">自由对比 2–4 家品牌 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="monthly" class="section-pad">
+    <div class="container">
+      <h2 class="section-title">一、月付套餐全览</h2>
+      <p class="section-subtitle">按品牌固定顺序列出所有已收录月付方案，适合优先试用或按月灵活调整。</p>
+      <div class="table-scroll" style="margin-top: 1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>月付价格</th>
+              <th>月流量</th>
+              <th>参考每 GB</th>
+              <th>优惠码</th>
+              <th>入口</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {MONTHLY_PLANS.map((p) => (
+              <tr>
+                <td>#{String(p.rank).padStart(2, '0')}</td>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.name}</td>
+                <td>¥{p.price}/月</td>
+                <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
+                <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
+                <td>{p.coupon || '暂无'}</td>
+                <td><a href={p.registerUrl} target="_blank" rel="noopener noreferrer sponsored">官网 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="yearly" class="section-pad band-alt">
+    <div class="container">
+      <h2 class="section-title">二、年付套餐全览</h2>
+      <p class="section-subtitle">同时列出首次支付总额、折算月均费用、每月刷新流量与刷新周期。</p>
+      <div class="table-scroll" style="margin-top: 1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>首次支付</th>
+              <th>折算月均</th>
+              <th>每月流量</th>
+              <th>刷新周期</th>
+              <th>入口</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {YEARLY_PLANS.map((p) => (
+              <tr>
+                <td>#{String(p.rank).padStart(2, '0')}</td>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.name}</td>
+                <td>¥{p.price}/年</td>
+                <td>约 ¥{p.monthlyEquivalent?.toFixed(2)}/月</td>
+                <td>{p.trafficGb ? `${p.trafficGb} GB/月` : '—'}</td>
+                <td>{p.resetDays ? `每 ${p.resetDays} 天` : '—'}</td>
+                <td><a href={p.registerUrl} target="_blank" rel="noopener noreferrer sponsored">官网 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="onetime" class="section-pad">
+    <div class="container">
+      <h2 class="section-title">三、一次性与不限时套餐全览</h2>
+      <p class="section-subtitle">适合低频备用或不喜欢周期扣费的用户，下单前请注意核对重置规则与有效期。</p>
+      <div class="table-scroll" style="margin-top: 1.25rem;">
+        <table>
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>套餐名称</th>
+              <th>购买价格</th>
+              <th>流量总额</th>
+              <th>期限与重置说明</th>
+              <th>参考每 GB</th>
+              <th>入口</th>
+            </tr>
+          </thead>
+          <tbody class="tabular-nums">
+            {ONETIME_PLANS.map((p) => (
+              <tr>
+                <td>#{String(p.rank).padStart(2, '0')}</td>
+                <td><strong>{p.brandName}</strong></td>
+                <td>{p.name}</td>
+                <td>¥{p.price}</td>
+                <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
+                <td>{p.notes || '以结算页为准'}</td>
+                <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
+                <td><a href={p.registerUrl} target="_blank" rel="noopener noreferrer sponsored">官网 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .compare-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0 0 1.25rem;
+    max-width: 46rem;
+    color: var(--color-body);
+  }
+  .jump-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+  .band-alt {
+    background-color: var(--color-white);
+    border-top: 1px solid var(--color-divider);
+    border-bottom: 1px solid var(--color-divider);
+  }
+</style>

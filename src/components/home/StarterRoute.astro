@@ -1,0 +1,307 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: '了解机场与 VPN',
+    desc: '弄清客户端软件、网络节点与订阅服务各自负责什么，避免概念混淆。',
+    href: '/guides/vpn-vs-airport-beginners/',
+    icon: 'compass',
+  },
+  {
+    num: '02',
+    title: '选择使用设备',
+    desc: '核对手机或电脑系统版本，提前确认软件安装条件与账号环境。',
+    href: '/start/',
+    icon: 'device',
+  },
+  {
+    num: '03',
+    title: '对比价格与套餐',
+    desc: '统一换算月均支出与每 GB 成本，分清月付、年付与不限时流量包。',
+    href: '/compare/',
+    icon: 'ticket',
+  },
+  {
+    num: '04',
+    title: '阅读软件指南',
+    desc: '按系统选择开源或官方商店客户端，完成订阅导入与基础模式设置。',
+    href: '/software/',
+    icon: 'guide',
+  },
+];
+---
+
+<section class="starter-section section-pad" aria-labelledby="starter-title">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Travel Route · 环球启程路线</span>
+        <h2 id="starter-title" class="section-title">第一次使用，从这里开始</h2>
+        <p class="section-subtitle">沿着四段旅行航线依次准备，在下单前把设备兼容、费用算法与客户端门槛一次理清。</p>
+      </div>
+      <a href="/start/" class="btn-secondary-link">进入新手入门中心 →</a>
+    </div>
+
+    <div class="route-canvas">
+      <div class="route-rail" aria-hidden="true">
+        <span class="rail-compass">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="9.5" stroke="#BD955B" stroke-width="1.4"/>
+            <path d="M12 4.5L14.2 10.2L19.5 12L14.2 13.8L12 19.5L9.8 13.8L4.5 12L9.8 10.2Z" fill="#073F3B"/>
+          </svg>
+        </span>
+        <span class="rail-line"></span>
+        <span class="rail-arrow">▸</span>
+      </div>
+
+      <ol class="route-steps">
+        {steps.map((step, idx) => (
+          <li class="route-step">
+            <a href={step.href} class="route-link">
+              <div class="route-marker-row">
+                <span class="route-dot">{step.num}</span>
+                <span class="route-icon" aria-hidden="true">
+                  {step.icon === 'compass' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>
+                      <polygon points="15.5,8.5 13.2,13.2 8.5,15.5 10.8,10.8" fill="currentColor"/>
+                    </svg>
+                  )}
+                  {step.icon === 'device' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="5" width="13" height="10" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+                      <path d="M2 17H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                      <rect x="17" y="9" width="5" height="9" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                  )}
+                  {step.icon === 'ticket' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 7H20V10.5C18.9 10.5 18 11.4 18 12.5C18 13.6 18.9 14.5 20 14.5V18H4V14.5C5.1 14.5 6 13.6 6 12.5C6 11.4 5.1 10.5 4 10.5V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M10 8V17" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 2"/>
+                    </svg>
+                  )}
+                  {step.icon === 'guide' && (
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 4.5H13.5C15 4.5 16 5.5 16 7V19.5C15 18.7 13.8 18.5 12.5 18.5H5V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                      <path d="M19 4.5H15.5V18.5H19V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    </svg>
+                  )}
+                </span>
+                {idx < steps.length - 1 && <span class="route-direction" aria-hidden="true">→</span>}
+              </div>
+
+              <div class="route-body">
+                <h3 class="route-title">{step.title}</h3>
+                <p class="route-desc">{step.desc}</p>
+                <span class="route-more">前往了解 ↗</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .starter-section {
+    background-color: var(--color-ivory);
+  }
+
+  .route-canvas {
+    position: relative;
+    padding: 2rem 1.75rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(245, 239, 229, 0.85) 0%, rgba(250, 247, 240, 0.95) 100%);
+    border: 1px solid rgba(189, 149, 91, 0.35);
+  }
+
+  .route-rail {
+    display: none;
+  }
+
+  .route-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .route-step {
+    position: relative;
+  }
+
+  /* 移动端纵向金色虚线连接 */
+  .route-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 44px;
+    bottom: 0;
+    width: 0;
+    border-left: 2px dashed rgba(189, 149, 91, 0.65);
+  }
+
+  .route-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 0.5rem 1.5rem 0;
+    transition: transform var(--transition-fast);
+  }
+
+  .route-step:last-child .route-link {
+    padding-bottom: 0.25rem;
+  }
+
+  .route-link:hover {
+    transform: translateX(3px);
+  }
+
+  .route-marker-row {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .route-dot {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--color-jade);
+    color: var(--color-brass-light);
+    border: 2px solid var(--color-champagne);
+    box-shadow: 0 0 0 4px var(--color-ivory);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.92rem;
+    flex-shrink: 0;
+  }
+
+  .route-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: rgba(189, 149, 91, 0.14);
+    color: var(--color-jade);
+  }
+
+  .route-direction {
+    display: none;
+  }
+
+  .route-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .route-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-jade);
+  }
+
+  .route-desc {
+    margin: 0 0 0.5rem;
+    font-size: 0.925rem;
+    line-height: 1.65;
+    color: var(--color-body);
+  }
+
+  .route-more {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-champagne-dark);
+    border-bottom: 1px solid rgba(189, 149, 91, 0.45);
+    padding-bottom: 1px;
+  }
+
+  .route-link:hover .route-more {
+    color: var(--color-jade);
+    border-bottom-color: var(--color-jade);
+  }
+
+  @media (min-width: 1024px) {
+    .route-canvas {
+      padding: 2.25rem 2.25rem 2rem;
+    }
+
+    .route-rail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      margin-bottom: -22px;
+      padding-left: 4px;
+      z-index: 1;
+    }
+
+    .rail-compass {
+      display: inline-flex;
+      background-color: var(--color-ivory);
+      border-radius: 50%;
+      padding: 2px;
+    }
+
+    .rail-line {
+      flex: 1;
+      height: 0;
+      border-top: 2px dashed rgba(189, 149, 91, 0.72);
+    }
+
+    .rail-arrow {
+      color: var(--color-champagne-dark);
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+
+    .route-steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.75rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .route-step:not(:last-child)::before {
+      display: none;
+    }
+
+    .route-link {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0;
+    }
+
+    .route-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .route-marker-row {
+      width: 100%;
+    }
+
+    .route-direction {
+      display: inline-flex;
+      margin-left: auto;
+      font-size: 0.95rem;
+      color: var(--color-champagne-dark);
+      background-color: var(--color-warm-beige);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      border: 1px solid rgba(189, 149, 91, 0.35);
+    }
+  }
+</style>

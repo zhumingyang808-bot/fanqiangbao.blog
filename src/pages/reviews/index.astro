@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { TOP_SIX_BRANDS, BRANDS } from '../../data/brands';
+
+const restBrands = BRANDS.filter((b) => !b.isTopSix);
+---
+
+<BaseLayout
+  title="深度评测中心｜重点机场档案与套餐拆解｜翻墙宝"
+  description="快狸、极连云、光年梯、大佬云、光速云、暮光加速六大重点品牌独立深度评测，附带其余收录品牌标准化档案。"
+  canonicalPath="/reviews/"
+>
+  <section class="reviews-hero">
+    <div class="container">
+      <span class="section-kicker">Passport Reviews · 03</span>
+      <h1 class="page-h1">深度评测中心：六大重点品牌护照档案</h1>
+      <p class="page-lead">
+        每家重点品牌均独立拆解套餐结构、首次付款成本、单位流量单价、适用场景与潜在购买限制，不做千篇一律的模板替换。
+      </p>
+    </div>
+  </section>
+
+  <section class="section-pad">
+    <div class="container">
+      <div class="passport-review-grid">
+        {TOP_SIX_BRANDS.map((b) => {
+          const entry = b.monthlyPlans[0] || b.yearlyPlans[0] || b.oneTimePlans[0];
+          return (
+            <article class="passport-review-card">
+              <div class="pr-head">
+                <img src={b.logo} alt={b.name} width="48" height="48" />
+                <div>
+                  <span class="pr-rank">TOP 0{b.rank}</span>
+                  <h2>{b.name}</h2>
+                </div>
+              </div>
+              <p class="pr-desc">{b.description}</p>
+              <div class="pr-facts tabular-nums">
+                <div><span>起步价格</span><strong>{entry ? `¥${entry.price}/${entry.cycleLabel}` : '—'}</strong></div>
+                <div><span>入门流量</span><strong>{entry?.trafficGb ? `${entry.trafficGb} GB` : '以官网为准'}</strong></div>
+                <div><span>优惠码</span><strong>{b.coupon || '暂无'}</strong></div>
+              </div>
+              <div class="pr-actions">
+                <a href={`/reviews/${b.reviewSlug}/`} class="btn-primary">阅读深度评测 →</a>
+                <a href={b.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-outline">官网入口</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="rest-archive">
+        <h2>其余 {restBrands.length} 家品牌标准化档案</h2>
+        <p>以下品牌均已收录入门价格、流量额度、优惠码及官网入口，点击可查看对应品牌档案页。</p>
+        <div class="rest-chip-grid">
+          {restBrands.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="rest-chip">
+              <span class="tabular-nums">#{String(b.rank).padStart(2, '0')}</span>
+              <strong>{b.name}</strong>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .reviews-hero {
+    background: var(--color-warm-beige);
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+    border-bottom: 1px solid var(--color-divider);
+  }
+  .page-h1 {
+    margin: 0.4rem 0 0.7rem;
+    font-family: var(--font-serif);
+    font-size: var(--text-article-h1);
+    color: var(--color-jade);
+  }
+  .page-lead {
+    margin: 0;
+    max-width: 46rem;
+    color: var(--color-body);
+  }
+  .passport-review-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .passport-review-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-top: 3px solid var(--color-champagne);
+    border-radius: var(--radius-md);
+  }
+  .pr-head {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .pr-rank {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-champagne);
+  }
+  .pr-head h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--color-jade);
+  }
+  .pr-desc {
+    margin: 0;
+    color: var(--color-body);
+    font-size: 0.92rem;
+    flex: 1;
+  }
+  .pr-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.65rem;
+    padding: 0.75rem;
+    background: var(--color-ivory);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+  }
+  .pr-facts span {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--color-muted);
+  }
+  .pr-actions {
+    display: flex;
+    gap: 0.65rem;
+  }
+  .rest-archive {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-divider);
+  }
+  .rest-archive h2 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-serif);
+    color: var(--color-jade);
+  }
+  .rest-archive p {
+    margin: 0 0 1.25rem;
+    color: var(--color-body);
+  }
+  .rest-chip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 0.65rem;
+  }
+  .rest-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--color-white);
+    border: 1px solid var(--color-divider);
+    border-radius: var(--radius-sm);
+    color: var(--color-jade);
+  }
+  .rest-chip:hover {
+    border-color: var(--color-champagne);
+  }
+  .rest-chip span {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-champagne);
+  }
+  @media (min-width: 768px) {
+    .passport-review-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1120px) {
+    .passport-review-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

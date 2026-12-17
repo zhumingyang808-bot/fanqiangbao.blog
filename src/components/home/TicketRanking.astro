@@ -1,5 +1,6 @@
 ---
 import { TOP_TEN_BRANDS } from '../../data/brands';
+import AffiliateLink from '../AffiliateLink.astro';
 ---
 
 <section class="ranking-section section-pad" aria-labelledby="ranking-title">
@@ -63,14 +64,12 @@ import { TOP_TEN_BRANDS } from '../../data/brands';
               >
                 {brand.reviewSlug ? '详细评测' : '品牌档案'}
               </a>
-              <a
+              <AffiliateLink
                 href={brand.registerUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
                 class="btn-primary"
               >
                 官网入口 →
-              </a>
+              </AffiliateLink>
             </div>
           </article>
         );

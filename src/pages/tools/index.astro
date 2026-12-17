@@ -760,7 +760,7 @@ import { BRANDS } from '../../data/brands';
       ['线路说明', ...chosen.map((b) => b.lineType || '以官网为准')],
       ['倍率规则', ...chosen.map((b) => b.multiplier || '以官网为准')],
       ['优惠码', ...chosen.map((b) => b.coupon || '暂无')],
-      ['官网入口', ...chosen.map((b) => `<a href="${b.registerUrl}" target="_blank" rel="noopener noreferrer sponsored">前往官网 →</a>`)],
+      ['官网入口', ...chosen.map((b) => `<a href="${b.registerUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer">前往官网 →</a>`)],
     ];
     t5Tbody.innerHTML = rows
       .map((r) => `<tr><td><strong>${r[0]}</strong></td>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`)

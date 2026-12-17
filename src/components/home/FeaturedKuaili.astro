@@ -1,5 +1,6 @@
 ---
 import { BRANDS } from '../../data/brands';
+import AffiliateLink from '../AffiliateLink.astro';
 
 const kuaili = BRANDS[0];
 const featuredPlans = [
@@ -76,9 +77,9 @@ const featuredPlans = [
         </div>
 
         <div class="passport-cta-row">
-          <a href={kuaili.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+          <AffiliateLink href={kuaili.registerUrl} class="btn-primary">
             前往快狸官网 →
-          </a>
+          </AffiliateLink>
           <a href="/reviews/kuaili-review/" class="btn-outline">阅读完整评测</a>
           {kuaili.coupon && (
             <button type="button" class="coupon-copy-btn" data-copy-coupon={kuaili.coupon}>

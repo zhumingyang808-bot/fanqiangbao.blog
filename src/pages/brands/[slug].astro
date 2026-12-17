@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import { BRANDS, type Brand } from '../../data/brands';
 
 export function getStaticPaths() {
@@ -41,9 +42,9 @@ const isThinProfile = !brand.isTopSix;
             {brand.reviewSlug && (
               <a href={`/reviews/${brand.reviewSlug}/`} class="btn-outline">阅读深度评测</a>
             )}
-            <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+            <AffiliateLink href={brand.registerUrl} class="btn-primary">
               前往 {brand.name} 官网 →
-            </a>
+            </AffiliateLink>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import { TOP_SIX_BRANDS, BRANDS } from '../../data/brands';
 
 const restBrands = BRANDS.filter((b) => !b.isTopSix);
@@ -42,7 +43,7 @@ const restBrands = BRANDS.filter((b) => !b.isTopSix);
               </div>
               <div class="pr-actions">
                 <a href={`/reviews/${b.reviewSlug}/`} class="btn-primary">阅读深度评测 →</a>
-                <a href={b.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-outline">官网入口</a>
+                <AffiliateLink href={b.registerUrl} class="btn-outline">官网入口</AffiliateLink>
               </div>
             </article>
           );

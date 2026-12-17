@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import { BRANDS } from '../../data/brands';
 ---
 
@@ -39,9 +40,9 @@ import { BRANDS } from '../../data/brands';
                 <a href={b.reviewSlug ? `/reviews/${b.reviewSlug}/` : `/brands/${b.slug}/`} class="btn-outline">
                   {b.reviewSlug ? '深度评测' : '查看档案'}
                 </a>
-                <a href={b.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+                <AffiliateLink href={b.registerUrl} class="btn-primary">
                   官网 →
-                </a>
+                </AffiliateLink>
               </div>
             </article>
           );

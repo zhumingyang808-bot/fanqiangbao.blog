@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import AffiliateLink from '../components/AffiliateLink.astro';
 import { getBrandBySlug } from '../data/brands';
 
 interface HeadingItem {
@@ -148,9 +149,9 @@ if (faqs.length > 0) {
                     <span>{brand.shortTag}</span>
                   </div>
                 </div>
-                <a href={brand.registerUrl} target="_blank" rel="noopener noreferrer sponsored" class="btn-primary">
+                <AffiliateLink href={brand.registerUrl} class="btn-primary">
                   前往官网 →
-                </a>
+                </AffiliateLink>
               </div>
               {brand.coupon && (
                 <p class="ledger-coupon">

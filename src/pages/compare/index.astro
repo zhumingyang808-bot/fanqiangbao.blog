@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AffiliateLink from '../../components/AffiliateLink.astro';
 import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans';
 ---
 
@@ -52,7 +53,7 @@ import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans';
                 <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
                 <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
                 <td>{p.coupon || '暂无'}</td>
-                <td><a href={p.registerUrl} target="_blank" rel="noopener noreferrer sponsored">官网 →</a></td>
+                <td><AffiliateLink href={p.registerUrl}>官网 →</AffiliateLink></td>
               </tr>
             ))}
           </tbody>
@@ -89,7 +90,7 @@ import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans';
                 <td>约 ¥{p.monthlyEquivalent?.toFixed(2)}/月</td>
                 <td>{p.trafficGb ? `${p.trafficGb} GB/月` : '—'}</td>
                 <td>{p.resetDays ? `每 ${p.resetDays} 天` : '—'}</td>
-                <td><a href={p.registerUrl} target="_blank" rel="noopener noreferrer sponsored">官网 →</a></td>
+                <td><AffiliateLink href={p.registerUrl}>官网 →</AffiliateLink></td>
               </tr>
             ))}
           </tbody>
@@ -126,7 +127,7 @@ import { MONTHLY_PLANS, YEARLY_PLANS, ONETIME_PLANS } from '../../data/plans';
                 <td>{p.trafficGb ? `${p.trafficGb} GB` : '以官网为准'}</td>
                 <td>{p.notes || '以结算页为准'}</td>
                 <td>{p.pricePerGb !== null ? `¥${p.pricePerGb.toFixed(3)}` : '—'}</td>
-                <td><a href={p.registerUrl} target="_blank" rel="noopener noreferrer sponsored">官网 →</a></td>
+                <td><AffiliateLink href={p.registerUrl}>官网 →</AffiliateLink></td>
               </tr>
             ))}
           </tbody>
